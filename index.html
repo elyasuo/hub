@@ -80,6 +80,23 @@ a{color:inherit;text-decoration:none}
 @media (min-width:520px){body{max-width:520px;margin:0 auto;border-inline:1px solid var(--line)}.tabs{max-width:520px;margin:0 auto;inset-inline:0}}
 @media (min-width:520px){.flat .tabs{max-width:520px}}
 .flat .tabs{position:static;margin-top:18px}.flat body{padding-bottom:0}
+.backbar{display:flex;margin:0 18px 12px}
+.back{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;color:#C6D0DE;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 14px}
+.back svg{width:14px;height:14px}
+.phead{margin:0 18px 14px;display:flex;align-items:flex-start;gap:12px}
+.phead .ico{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;flex:0 0 auto}
+.phead .ico svg{width:20px;height:20px}
+.phead .t{flex:1;min-width:0}
+.phead h2{font-size:18px;font-weight:700;line-height:1.5}
+.phead p{font-size:11.5px;color:var(--mut);line-height:1.6;margin-top:2px}
+.row .arw{color:#4C5A70;font-size:16px;flex:0 0 auto}
+.stamp{display:flex;align-items:center;gap:10px;padding:12px 0;border-top:1px solid var(--line)}
+.stamp .si{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;flex:0 0 auto}
+.stamp .si svg{width:16px;height:16px}
+.stamp .st{flex:1;min-width:0}
+.stamp .st span{display:block;font-size:11px;color:var(--mut)}
+.stamp .st b{font-size:13.5px;font-weight:600;display:block;letter-spacing:.2px}
+.stamp .st small{display:block;font-size:10px;color:#6E7B8E;margin-top:1px}
 </style>
 </head>
 <body>
@@ -93,15 +110,15 @@ a{color:inherit;text-decoration:none}
     <span class="tag">النهاردة</span>
     <h2>درس 12 · الساعة 9 بالليل</h2>
     <p>8 كلمات و8 جمل وقاعدة، وواجب صغير تكتبه وترجعه. وآخر درس كان عن فعل الكينونة في الماضي.</p>
-    <a class="cta" href="#projects">شوف التفاصيل <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 6l-6 6 6 6"/></svg></a>
+    <a class="cta" href="#p-english">شوف التفاصيل <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 6l-6 6 6 6"/></svg></a>
   </div>
   <div class="h"><h3>المشاريع</h3><span>5 شغالة</span></div>
   <div class="list">
-    <a class="row" href="#projects"><div class="ico" style="background:#1E2A3F;color:#8FA6C8"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7"/></svg></div><div class="t"><h4>خمسات</h4><p>الحساب ما اتفتحش · الخدمات الستة جاهزة</p></div><span class="badge b-wait">مستني التوثيق</span></a>
-    <a class="row" href="#projects"><div class="ico" style="background:#1B2E45;color:#7FB2E8"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 2.5 15.4 0 18M12 3c-2.5 2.6-2.5 15.4 0 18"/></svg></div><div class="t"><h4>كورس CCNA</h4><p><bdi>54</bdi> من <bdi>126</bdi> فيديو</p><div class="prog"><i></i></div></div><span class="badge b-live">شغال</span></a>
-    <a class="row" href="#projects"><div class="ico" style="background:#2A2340;color:#B49BFF"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 12a7.5 7.5 0 0 1-11 6.7L5 20l1.3-3.6A7.5 7.5 0 1 1 20 12Z"/></svg></div><div class="t"><h4>الإنجليزي</h4><p>درس يومي 9 بالليل</p></div><span class="badge b-live">يومي</span></a>
-    <a class="row" href="#projects"><div class="ico" style="background:#2E2A1C;color:#E8C97F"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M13 3 5 14h6l-1 7 8-11h-6l1-7Z"/></svg></div><div class="t"><h4>EL YASUO</h4><p>الموقع شغال · ناقص قرار</p></div><span class="badge b-wait">مستني قرار</span></a>
-    <a class="row" href="#projects"><div class="ico" style="background:#1C2B2A;color:#7FD6C0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15H6.5A2.5 2.5 0 0 0 4 20.5v-15Z"/><path d="M19 18v3H6.5"/></svg></div><div class="t"><h4>الدراسة</h4><p>القياسات والنظم الموزعة</p></div><span class="badge b-done">جاهز</span></a>
+    <a class="row" href="#p-khamsat"><div class="ico" style="background:#1E2A3F;color:#8FA6C8"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7"/></svg></div><div class="t"><h4>خمسات</h4><p>الحساب ما اتفتحش · 6 خدمات جاهزة</p></div><span class="badge b-wait">مستني التوثيق</span></a>
+    <a class="row" href="#p-ccna"><div class="ico" style="background:#1B2E45;color:#7FB2E8"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 2.5 15.4 0 18M12 3c-2.5 2.6-2.5 15.4 0 18"/></svg></div><div class="t"><h4>كورس CCNA</h4><p><bdi>54</bdi> من <bdi>126</bdi> فيديو</p><div class="prog"><i></i></div></div><span class="badge b-live">شغال</span></a>
+    <a class="row" href="#p-english"><div class="ico" style="background:#2A2340;color:#B49BFF"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 12a7.5 7.5 0 0 1-11 6.7L5 20l1.3-3.6A7.5 7.5 0 1 1 20 12Z"/></svg></div><div class="t"><h4>الإنجليزي</h4><p>درس يومي 9 بالليل</p></div><span class="badge b-live">يومي</span></a>
+    <a class="row" href="#p-elyasuo"><div class="ico" style="background:#2E2A1C;color:#E8C97F"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M13 3 5 14h6l-1 7 8-11h-6l1-7Z"/></svg></div><div class="t"><h4>EL YASUO</h4><p>الموقع شغال · ناقص قرار</p></div><span class="badge b-wait">مستني قرار</span></a>
+    <a class="row" href="#p-study"><div class="ico" style="background:#1C2B2A;color:#7FD6C0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15H6.5A2.5 2.5 0 0 0 4 20.5v-15Z"/><path d="M19 18v3H6.5"/></svg></div><div class="t"><h4>الدراسة</h4><p>القياسات والنظم الموزعة</p></div><span class="badge b-done">جاهز</span></a>
   </div>
   <div class="h"><h3>المطلوب منك</h3><span>3 حاجات</span></div>
   <div class="chk"><span class="bx"></span><span>خمسات: التسجيل وتوثيق البطاقة واختبار المنصة، ساعة تقريباً.</span></div>
@@ -109,73 +126,85 @@ a{color:inherit;text-decoration:none}
   <div class="chk"><span class="bx"></span><span>رقم حساب الأهلي عشان السحب.</span></div>
 </section>
 <section class="view" id="projects">
-  <div class="card">
-    <h4>خمسات <span class="badge b-wait">مستني التوثيق</span></h4>
-    <p class="meta">ست خدمات · السعر من <bdi>5</bdi> لـ<bdi>10</bdi> دولار · العمولة <bdi>20%</bdi></p>
-    <ul>
-      <li><b>الخطوة الجاية:</b> سجّل، وثّق البطاقة، وعدّي اختبار أساسيات العمل على خمسات.</li>
-      <li><b>بعد كده:</b> غلاف <bdi>1700×970</bdi>، ومعرض <bdi>4</bdi> صور مقاس <bdi>800×460</bdi> لكل خدمة، وبعدها المراجعة.</li>
-      <li><b>السحب:</b> حوالة بنكية على الأهلي، الحد الأدنى 250 دولار.</li>
-      <li><b>الحساب باسمك لوحدك:</b> خمسات بتمنع أكتر من شخص على الحساب.</li>
-    </ul>
-    <button class="copy" data-copy="bio" type="button">انسخ النبذة التعريفية</button>
+  <div class="h"><h3>المشاريع</h3><span>5 شغالة</span></div>
+  <div class="list">
+    <a class="row" href="#p-khamsat"><div class="ico" style="background:#1E2A3F;color:#8FA6C8"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7"/></svg></div><div class="t"><h4>خمسات</h4><p>ست خدمات · السحب على الأهلي</p></div><span class="badge b-wait">مستني التوثيق</span><span class="arw">›</span></a>
+    <a class="row" href="#p-ccna"><div class="ico" style="background:#1B2E45;color:#7FB2E8"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 2.5 15.4 0 18M12 3c-2.5 2.6-2.5 15.4 0 18"/></svg></div><div class="t"><h4>كورس CCNA</h4><p><bdi>54</bdi> من <bdi>126</bdi> فيديو</p></div><span class="badge b-live">شغال</span><span class="arw">›</span></a>
+    <a class="row" href="#p-english"><div class="ico" style="background:#2A2340;color:#B49BFF"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 12a7.5 7.5 0 0 1-11 6.7L5 20l1.3-3.6A7.5 7.5 0 1 1 20 12Z"/></svg></div><div class="t"><h4>الإنجليزي</h4><p>درس يومي 9 بالليل</p></div><span class="badge b-live">يومي</span><span class="arw">›</span></a>
+    <a class="row" href="#p-elyasuo"><div class="ico" style="background:#2E2A1C;color:#E8C97F"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M13 3 5 14h6l-1 7 8-11h-6l1-7Z"/></svg></div><div class="t"><h4>EL YASUO</h4><p>الموقع شغال · ناقص قرار</p></div><span class="badge b-wait">مستني قرار</span><span class="arw">›</span></a>
+    <a class="row" href="#p-study"><div class="ico" style="background:#1C2B2A;color:#7FD6C0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15H6.5A2.5 2.5 0 0 0 4 20.5v-15Z"/><path d="M19 18v3H6.5"/></svg></div><div class="t"><h4>الدراسة</h4><p>القياسات والنظم الموزعة</p></div><span class="badge b-done">جاهز</span><span class="arw">›</span></a>
   </div>
-  <div class="card">
-    <h4>كورس CCNA <span class="badge b-live">شغال</span></h4>
-    <p class="meta">محاضرة وبعدها لابها · المذاكرة 8 بالليل</p>
-    <ul>
-      <li><b>على صفحة اللينكات:</b> <bdi>54</bdi> فيديو لحد يوم <bdi>28</bdi>.</li>
-      <li><b>على القناة:</b> الرفع مستمر، والقديم بيتنزّل وبيتشال.</li>
-      <li><b>الأيام 5 و7 و10 و13 و14:</b> مفيش لهم لاب في الكورس الأصلي.</li>
-    </ul>
-    <a class="copy" href="https://files.instinct.com/dzbg5m85xrys-ccna">افتح صفحة اللينكات</a>
-  </div>
-  <div class="card">
-    <h4>الإنجليزي <span class="badge b-live">يومي</span></h4>
-    <p class="meta">درس كل يوم 9 بالليل · <bdi>A1</bdi> والهدف <bdi>B1</bdi></p>
-    <ul>
-      <li><b>آخر درس (11):</b> فعل الكينونة في الماضي، مع النفي والسؤال.</li>
-      <li><b>اللي قبله:</b> <bdi>going to</bdi> للكلام عن بكرة، وأفعال السفر في الماضي.</li>
-      <li><b>أخطاء بتتكرر:</b> نسيان <bdi>a</bdi> أو <bdi>an</bdi> قبل الاسم المفرد، وإضافة <bdi>s</bdi> مع <bdi>he</bdi> و<bdi>she</bdi> و<bdi>it</bdi>.</li>
-    </ul>
-  </div>
-  <div class="card">
-    <h4>EL YASUO <span class="badge b-wait">مستني قرار</span></h4>
-    <p class="meta">الموقع شغال · بروتون ويوتيوب وتيك توك</p>
-    <ul>
-      <li><b>قرار مفتوح:</b> الصفحة بتقول صيانة لاب توب بالشراكة مع <bdi>Doctor PC</bdi>، وانت لسه ما صلحتش لاب توب بنفسك.</li>
-      <li><b>ناقص:</b> إنستجرام من الموبايل، وقرار فيسبوك.</li>
-    </ul>
-    <a class="copy" href="https://files.instinct.com/0shnqvl0bfdx">افتح الموقع</a>
-  </div>
-  <div class="card">
-    <h4>الدراسة <span class="badge b-done">جاهز</span></h4>
-    <p class="meta">القياسات · النظم الموزعة · المخطط</p>
-    <ul>
-      <li><b>القياسات:</b> شرح المحاضرات 7 لـ10، وورقة القوانين فيها 20 قانون ومسألتين محلولتين.</li>
-      <li><b>النظم الموزعة:</b> أسبوع 10 و11، ودليل المادة.</li>
-      <li><b>الشغل:</b> مخطط محطة بنزين <bdi>100×75</bdi> يفتح في <bdi>AutoCAD 2023</bdi>.</li>
-    </ul>
-    <a class="copy" href="#links">كل اللينكات</a>
-  </div>
+  <p class="note">كل مشروع في صفحة لوحده. البيانات محدّثة <bdi data-stamp="data"></bdi>.</p>
+</section>
+
+<section class="view" id="p-khamsat">
+<div class="backbar"><a class="back" data-back href="#projects"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M10 6l6 6-6 6"/></svg><span>المشاريع</span></a></div>
+<div class="phead"><div class="ico" style="background:#1E2A3F;color:#8FA6C8"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7"/></svg></div><div class="t"><h2>خمسات</h2><p>ست خدمات · السعر من <bdi>5</bdi> لـ<bdi>10</bdi> دولار · العمولة <bdi>20%</bdi></p></div><span class="badge b-wait">مستني التوثيق</span></div>
+<div class="card"><ul>
+<li><b>الخطوة الجاية:</b> سجّل، وثّق البطاقة، وعدّي اختبار أساسيات العمل على خمسات.</li>
+<li><b>بعد كده:</b> غلاف <bdi>1700×970</bdi>، ومعرض <bdi>4</bdi> صور مقاس <bdi>800×460</bdi> لكل خدمة، وبعدها المراجعة.</li>
+<li><b>السحب:</b> حوالة بنكية على الأهلي، الحد الأدنى 250 دولار.</li>
+<li><b>الحساب باسمك لوحدك:</b> خمسات بتمنع أكتر من شخص على الحساب.</li>
+</ul>
+<button class="copy" data-copy="bio" type="button">انسخ النبذة التعريفية</button></div>
+</section>
+<section class="view" id="p-ccna">
+<div class="backbar"><a class="back" data-back href="#projects"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M10 6l6 6-6 6"/></svg><span>المشاريع</span></a></div>
+<div class="phead"><div class="ico" style="background:#1B2E45;color:#7FB2E8"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 2.5 15.4 0 18M12 3c-2.5 2.6-2.5 15.4 0 18"/></svg></div><div class="t"><h2>كورس CCNA</h2><p>محاضرة وبعدها لابها · المذاكرة 8 بالليل</p></div><span class="badge b-live">شغال</span></div>
+<div class="card"><div class="kv" style="border-top:0"><span>التقدم</span><b><bdi>54</bdi> من <bdi>126</bdi> فيديو</b></div>
+<div class="prog"><i></i></div>
+<ul style="margin-top:6px">
+<li><b>على صفحة اللينكات:</b> <bdi>54</bdi> فيديو لحد يوم <bdi>28</bdi>.</li>
+<li><b>على القناة:</b> الرفع مستمر، والقديم بيتنزّل وبيتشال.</li>
+<li><b>الأيام 5 و7 و10 و13 و14:</b> مفيش لهم لاب في الكورس الأصلي.</li>
+</ul>
+<a class="copy" href="https://files.instinct.com/dzbg5m85xrys-ccna">افتح صفحة اللينكات</a></div>
+</section>
+<section class="view" id="p-english">
+<div class="backbar"><a class="back" data-back href="#projects"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M10 6l6 6-6 6"/></svg><span>المشاريع</span></a></div>
+<div class="phead"><div class="ico" style="background:#2A2340;color:#B49BFF"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 12a7.5 7.5 0 0 1-11 6.7L5 20l1.3-3.6A7.5 7.5 0 1 1 20 12Z"/></svg></div><div class="t"><h2>الإنجليزي</h2><p>درس كل يوم 9 بالليل · <bdi>A1</bdi> والهدف <bdi>B1</bdi></p></div><span class="badge b-live">يومي</span></div>
+<div class="card"><ul>
+<li><b>آخر درس (11):</b> فعل الكينونة في الماضي، مع النفي والسؤال.</li>
+<li><b>اللي قبله:</b> <bdi>going to</bdi> للكلام عن بكرة، وأفعال السفر في الماضي.</li>
+<li><b>أخطاء بتتكرر:</b> نسيان <bdi>a</bdi> أو <bdi>an</bdi> قبل الاسم المفرد، وإضافة <bdi>s</bdi> مع <bdi>he</bdi> و<bdi>she</bdi> و<bdi>it</bdi>.</li>
+</ul></div>
+</section>
+<section class="view" id="p-elyasuo">
+<div class="backbar"><a class="back" data-back href="#projects"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M10 6l6 6-6 6"/></svg><span>المشاريع</span></a></div>
+<div class="phead"><div class="ico" style="background:#2E2A1C;color:#E8C97F"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M13 3 5 14h6l-1 7 8-11h-6l1-7Z"/></svg></div><div class="t"><h2>EL YASUO</h2><p>الموقع شغال · بروتون ويوتيوب وتيك توك</p></div><span class="badge b-wait">مستني قرار</span></div>
+<div class="card"><ul>
+<li><b>قرار مفتوح:</b> الصفحة بتقول صيانة لاب توب بالشراكة مع <bdi>Doctor PC</bdi>، وانت لسه ما صلحتش لاب توب بنفسك.</li>
+<li><b>ناقص:</b> إنستجرام من الموبايل، وقرار فيسبوك.</li>
+</ul>
+<a class="copy" href="https://files.instinct.com/0shnqvl0bfdx">افتح الموقع</a></div>
+</section>
+<section class="view" id="p-study">
+<div class="backbar"><a class="back" data-back href="#projects"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M10 6l6 6-6 6"/></svg><span>المشاريع</span></a></div>
+<div class="phead"><div class="ico" style="background:#1C2B2A;color:#7FD6C0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15H6.5A2.5 2.5 0 0 0 4 20.5v-15Z"/><path d="M19 18v3H6.5"/></svg></div><div class="t"><h2>الدراسة</h2><p>القياسات · النظم الموزعة · المخطط</p></div><span class="badge b-done">جاهز</span></div>
+<div class="card"><ul>
+<li><b>القياسات:</b> شرح المحاضرات 7 لـ10، وورقة القوانين فيها 20 قانون ومسألتين محلولتين.</li>
+<li><b>النظم الموزعة:</b> أسبوع 10 و11، ودليل المادة.</li>
+<li><b>الشغل:</b> مخطط محطة بنزين <bdi>100×75</bdi> يفتح في <bdi>AutoCAD 2023</bdi>.</li>
+</ul>
+<a class="copy" href="#links">كل اللينكات</a></div>
 </section>
 <section class="view" id="links">
   <p class="grp">كورس CCNA</p>
-  <a class="lk" href="https://files.instinct.com/dzbg5m85xrys-ccna"><span class="dot"></span><div><b>صفحة لينكات الكورس</b><small><bdi>54</bdi> فيديو، محاضرات ولابات بالترتيب</small></div><span class="arw">‹</span></a>
-  <a class="lk" href="https://files.instinct.com/1mwsolascx27-a1"><span class="dot"></span><div><b>خطة المذاكرة</b><small>تقسيم الكورس على أيام</small></div><span class="arw">‹</span></a>
-  <a class="lk" href="https://www.youtube.com/@elyasuo1"><span class="dot"></span><div><b>القناة على يوتيوب</b><small>الفيديوهات خاصة، بتفتح بحسابك</small></div><span class="arw">‹</span></a>
+  <a class="lk" href="https://files.instinct.com/dzbg5m85xrys-ccna"><span class="dot"></span><div><b>صفحة لينكات الكورس</b><small><bdi>54</bdi> فيديو، محاضرات ولابات بالترتيب</small></div><span class="arw">›</span></a>
+  <a class="lk" href="https://files.instinct.com/1mwsolascx27-a1"><span class="dot"></span><div><b>خطة المذاكرة</b><small>تقسيم الكورس على أيام</small></div><span class="arw">›</span></a>
+  <a class="lk" href="https://www.youtube.com/@elyasuo1"><span class="dot"></span><div><b>القناة على يوتيوب</b><small>الفيديوهات خاصة، بتفتح بحسابك</small></div><span class="arw">›</span></a>
   <p class="grp">القياسات الكهربية</p>
-  <a class="lk" href="https://files.instinct.com/9iyghmysvw7s"><span class="dot"></span><div><b>المحاضرات 7 و8 و9 و10</b><small>شرح عربي بصور السلايدات</small></div><span class="arw">‹</span></a>
-  <a class="lk" href="https://files.instinct.com/32wzjmkvuz9g-7-10"><span class="dot"></span><div><b>ورقة القوانين</b><small>20 قانون ومثال محلول</small></div><span class="arw">‹</span></a>
-  <a class="lk" href="https://files.instinct.com/qm4uc4gykbby-3-2-v-8-6"><span class="dot"></span><div><b>مسألة الأوميتر</b><small>الحل كامل بخطواته</small></div><span class="arw">‹</span></a>
-  <a class="lk" href="https://files.instinct.com/dc908x2q64p2-ac-9-23-v-7-7"><span class="dot"></span><div><b>مسألة الفولتميتر AC</b><small>الحل كامل بخطواته</small></div><span class="arw">‹</span></a>
-  <a class="lk" href="https://files.instinct.com/tuv2cz7i2k6v-8-31-v-7-69-dc"><span class="dot"></span><div><b>نسخة DC</b><small>نفس المسألة بالتيار المستمر</small></div><span class="arw">‹</span></a>
+  <a class="lk" href="https://files.instinct.com/9iyghmysvw7s"><span class="dot"></span><div><b>المحاضرات 7 و8 و9 و10</b><small>شرح عربي بصور السلايدات</small></div><span class="arw">›</span></a>
+  <a class="lk" href="https://files.instinct.com/32wzjmkvuz9g-7-10"><span class="dot"></span><div><b>ورقة القوانين</b><small>20 قانون ومثال محلول</small></div><span class="arw">›</span></a>
+  <a class="lk" href="https://files.instinct.com/qm4uc4gykbby-3-2-v-8-6"><span class="dot"></span><div><b>مسألة الأوميتر</b><small>الحل كامل بخطواته</small></div><span class="arw">›</span></a>
+  <a class="lk" href="https://files.instinct.com/dc908x2q64p2-ac-9-23-v-7-7"><span class="dot"></span><div><b>مسألة الفولتميتر AC</b><small>الحل كامل بخطواته</small></div><span class="arw">›</span></a>
+  <a class="lk" href="https://files.instinct.com/tuv2cz7i2k6v-8-31-v-7-69-dc"><span class="dot"></span><div><b>نسخة DC</b><small>نفس المسألة بالتيار المستمر</small></div><span class="arw">›</span></a>
   <p class="grp">النظم الموزعة</p>
-  <a class="lk" href="https://files.instinct.com/cmy7lquks2qy"><span class="dot"></span><div><b>أسبوع 10 و11</b><small>شرح وأسئلة متوقعة وإجاباتها</small></div><span class="arw">‹</span></a>
-  <a class="lk" href="https://files.instinct.com/30leubm9ut17-distributed-system-communication"><span class="dot"></span><div><b>دليل <bdi>Distributed Computing</bdi></b><small>الشرح الكامل للمادة</small></div><span class="arw">‹</span></a>
+  <a class="lk" href="https://files.instinct.com/cmy7lquks2qy"><span class="dot"></span><div><b>أسبوع 10 و11</b><small>شرح وأسئلة متوقعة وإجاباتها</small></div><span class="arw">›</span></a>
+  <a class="lk" href="https://files.instinct.com/30leubm9ut17-distributed-system-communication"><span class="dot"></span><div><b>دليل <bdi>Distributed Computing</bdi></b><small>الشرح الكامل للمادة</small></div><span class="arw">›</span></a>
   <p class="grp">الشغل والموقع</p>
-  <a class="lk" href="https://files.instinct.com/m25yh2apyywp-petrol-station-site-plan-100-75"><span class="dot"></span><div><b>مخطط محطة بنزين <bdi>100×75</bdi></b><small>يفتح في AutoCAD 2023</small></div><span class="arw">‹</span></a>
-  <a class="lk" href="https://files.instinct.com/0shnqvl0bfdx"><span class="dot"></span><div><b>موقع EL YASUO</b><small>صفحة الخدمات</small></div><span class="arw">‹</span></a>
+  <a class="lk" href="https://files.instinct.com/m25yh2apyywp-petrol-station-site-plan-100-75"><span class="dot"></span><div><b>مخطط محطة بنزين <bdi>100×75</bdi></b><small>يفتح في AutoCAD 2023</small></div><span class="arw">›</span></a>
+  <a class="lk" href="https://files.instinct.com/0shnqvl0bfdx"><span class="dot"></span><div><b>موقع EL YASUO</b><small>صفحة الخدمات</small></div><span class="arw">›</span></a>
   <p class="note">كل اللينكات دي بتفتح من غير تسجيل دخول. فيديوهات كورس CCNA المستضافة على Gofile بتنزل من صفحة الاستضافة، ونزّلها بدري لأن اللينك بيموت بعد حوالي 10 أيام من آخر تنزيل.</p>
 </section>
 <section class="view" id="me">
@@ -185,7 +214,18 @@ a{color:inherit;text-decoration:none}
     <div class="kv"><span>الهدف</span><b>إنجليزي <bdi>B1</bdi> قبل <bdi>2028</bdi></b></div>
     <div class="kv"><span>المذاكرة</span><b>CCNA كل يوم 8 بالليل</b></div>
     <div class="kv"><span>الإنجليزي</span><b>درس كل يوم 9 بالليل</b></div>
-    <div class="kv"><span>آخر تحديث</span><b>22 ديسمبر 2026</b></div>
+      </div>
+  <div class="card">
+    <h4>التحديثات</h4>
+    <p class="meta">تاريخين منفصلين: واحد للبيانات وواحد للتطبيق · كل الأوقات بتوقيت القاهرة</p>
+    <div class="stamp">
+      <div class="si" style="background:#1B2E45;color:#7FB2E8"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.5 12a8.5 8.5 0 1 1-2.6-6.1"/><path d="M20.5 4v4.4h-4.4"/></svg></div>
+      <div class="st"><span>آخر تحديث للبيانات</span><b><bdi data-stamp="data"></bdi></b><small>حالة المشاريع والأرقام واللينكات</small></div>
+    </div>
+    <div class="stamp">
+      <div class="si" style="background:#2A2340;color:#B49BFF"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3Z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/></svg></div>
+      <div class="st"><span>آخر تحديث للتطبيق</span><b><bdi data-stamp="app"></bdi></b><small>نسخة التطبيق <bdi>1.1</bdi> · تصميم وصفحات المشاريع</small></div>
+    </div>
   </div>
   <div class="card">
     <h4>التطبيق</h4>
@@ -206,12 +246,26 @@ a{color:inherit;text-decoration:none}
   <button class="tab" data-tab="me" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c0-3.5 3.1-5.5 7-5.5s7 2 7 5.5"/></svg>حسابي</button>
 </nav>
 <script>
+var DATA_STAMP='22 ديسمبر 2026 · 00:36:37',APP_STAMP='22 ديسمبر 2026 · 01:21:04';
+var VIEWS=['home','projects','links','me','p-khamsat','p-ccna','p-english','p-elyasuo','p-study'];
+var TABOF={'p-khamsat':'projects','p-ccna':'projects','p-english':'projects','p-elyasuo':'projects','p-study':'projects'};
+var cur='home',from='projects';
 var BIO='طالب هندسة حاسبات في جامعة المنوفية الأهلية، وأعمل أيضاً في إعداد وتنسيق مستندات وجداول الإدارة والمحاسبة لمصنع. أتعامل يومياً مع Word وExcel وPowerPoint بالعربية والإنجليزية، وأهتم بتفاصيل التنسيق والتسليم. أوضح نطاق الخدمة وحدودها قبل بدء التنفيذ، وأراجع العمل قبل تسليمه حتى يخرج جاهزاً للاستخدام المباشر.';
 function show(id){
+  if(VIEWS.indexOf(id)<0){id='home';}
+  if(id.indexOf('p-')===0&&(cur==='home'||cur==='projects')){from=cur;}
+  cur=id;
   var views=document.querySelectorAll('.view');
   for(var i=0;i<views.length;i++){views[i].classList.toggle('on',views[i].id===id);}
+  var tab=TABOF[id]||id;
   var tabs=document.querySelectorAll('.tab');
-  for(var j=0;j<tabs.length;j++){tabs[j].classList.toggle('on',tabs[j].dataset.tab===id);}
+  for(var j=0;j<tabs.length;j++){tabs[j].classList.toggle('on',tabs[j].dataset.tab===tab);}
+  var bk=document.querySelectorAll('[data-back]');
+  for(var k=0;k<bk.length;k++){
+    bk[k].setAttribute('href','#'+from);
+    var lb=bk[k].querySelector('span');
+    if(lb){lb.textContent=(from==='home'?'الرئيسية':'المشاريع');}
+  }
   window.scrollTo(0,0);
 }
 document.addEventListener('click',function(e){
@@ -233,19 +287,21 @@ function fallback(txt,cb){
 }
 window.addEventListener('hashchange',function(){
   var id=location.hash.replace('#','');
-  if(['home','projects','links','me'].indexOf(id)>-1){show(id);}
+  if(VIEWS.indexOf(id)>-1){show(id);}
 });
 var first=location.hash.replace('#','');
-if(['home','projects','links','me'].indexOf(first)>-1){show(first);}
+if(VIEWS.indexOf(first)>-1){show(first);}
 if('scrollRestoration' in history){history.scrollRestoration='manual';}
 window.scrollTo(0,0);setTimeout(function(){window.scrollTo(0,0);},60);
 if(location.search.indexOf('flat')>-1){document.documentElement.classList.add('flat');}
 if(location.search.indexOf('measure')>-1){window.addEventListener('load',function(){document.title='H'+document.documentElement.scrollHeight;});}
-if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}
+if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(function(){});});}
 var deferred=null;
 window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferred=e;var b=document.getElementById('install');if(b){b.hidden=false;}});
 var ib=document.getElementById('install');
 if(ib){ib.addEventListener('click',function(){if(deferred){deferred.prompt();deferred=null;ib.hidden=true;}});}
+var _d=document.querySelectorAll('[data-stamp="data"]');for(var _i=0;_i<_d.length;_i++){_d[_i].textContent=DATA_STAMP;}
+var _a=document.querySelectorAll('[data-stamp="app"]');for(var _j=0;_j<_a.length;_j++){_a[_j].textContent=APP_STAMP;}
 </script>
 </body>
 </html>
