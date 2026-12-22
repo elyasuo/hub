@@ -305,7 +305,7 @@ a{color:inherit;text-decoration:none}
   <button class="tab" data-tab="me" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c0-3.5 3.1-5.5 7-5.5s7 2 7 5.5"/></svg>حسابي</button>
 </nav>
 <script>
-var DATA_STAMP='22 ديسمبر 2026 · 19:39:53',APP_STAMP='22 ديسمبر 2026 · 19:39:53';
+var DATA_STAMP='22 ديسمبر 2026 · 19:44:37',APP_STAMP='22 ديسمبر 2026 · 19:44:37';
 var VIEWS=['home','projects','links','me','p-khamsat','p-ccna','p-english','p-elyasuo','p-study','p-schedule'];
 var TABOF={'p-khamsat':'projects','p-ccna':'projects','p-english':'projects','p-elyasuo':'projects','p-study':'projects','p-schedule':'projects'};
 var cur='home',from='projects';
@@ -354,7 +354,20 @@ if('scrollRestoration' in history){history.scrollRestoration='manual';}
 window.scrollTo(0,0);setTimeout(function(){window.scrollTo(0,0);},60);
 if(location.search.indexOf('flat')>-1){document.documentElement.classList.add('flat');}
 if(location.search.indexOf('measure')>-1){window.addEventListener('load',function(){document.title='H'+document.documentElement.scrollHeight;});}
-if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(function(){});});}
+if('serviceWorker' in navigator){
+  window.addEventListener('load',function(){
+    navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(function(reg){
+      try{reg.update();}catch(e){}
+    }).catch(function(){});
+    navigator.serviceWorker.addEventListener('controllerchange',function(){
+      try{
+        if(sessionStorage.getItem('hub-sw-reloaded')){return;}
+        sessionStorage.setItem('hub-sw-reloaded','1');
+      }catch(e){}
+      location.reload();
+    });
+  });
+}
 var deferred=null;
 window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferred=e;var b=document.getElementById('install');if(b){b.hidden=false;}});
 var ib=document.getElementById('install');
