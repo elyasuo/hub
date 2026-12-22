@@ -119,12 +119,29 @@ a{color:inherit;text-decoration:none}
 .dgrp.open .dhead .chv{transform:rotate(-90deg)}
 .dbody{display:none;padding:9px 4px 4px}
 .dgrp.open .dbody{display:block}
+.bell{padding:0;font:inherit;cursor:pointer}
+.sheet{position:fixed;inset:0;z-index:40;background:rgba(6,9,14,.64);display:none}
+.sheet.on{display:block}
+.sheetbox{position:absolute;inset-inline:0;top:0;max-width:520px;margin:0 auto;background:var(--bg);border:1px solid var(--line);border-top:0;border-bottom-left-radius:22px;border-bottom-right-radius:22px;padding:calc(12px + env(safe-area-inset-top)) 16px 14px;max-height:84vh;overflow:auto;animation:drop .18s ease}
+@keyframes drop{from{transform:translateY(-14px);opacity:.5}to{transform:none;opacity:1}}
+.shead{display:flex;align-items:center;justify-content:space-between;margin:2px 2px 11px;gap:10px}
+.shead h3{font-size:15px;font-weight:700}
+.shead span{display:block;font-size:10.5px;color:var(--mut);margin-top:1px}
+.sclose{width:32px;height:32px;border-radius:10px;background:var(--card);border:1px solid var(--line);color:#A9B6C9;display:grid;place-items:center;font-size:15px;line-height:1;flex:0 0 auto;cursor:pointer;font-family:inherit}
+.nrow{display:flex;gap:11px;align-items:flex-start;width:100%;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 13px;margin-bottom:9px;font:inherit;color:inherit;text-align:start;cursor:pointer}
+.nrow .ico{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;flex:0 0 auto}
+.nrow .ico svg{width:17px;height:17px}
+.nrow .t{flex:1;min-width:0}
+.nrow h4{font-size:12.5px;font-weight:600;margin-bottom:2px}
+.nrow p{font-size:11.5px;color:var(--mut);line-height:1.6}
+.nrow .go{color:#4C5A70;font-size:15px;flex:0 0 auto;align-self:center}
+.sfoot{font-size:10.5px;color:#6E7B8E;text-align:center;margin:7px 4px 2px;line-height:1.7}
 </style>
 </head>
 <body>
 <div class="bar">
   <div class="who"><div class="pic">م</div><div><b>محمد فوزي</b><span>22 ديسمبر · 3 حاجات مستنياك</span></div></div>
-  <div class="bell" aria-label="تنبيهات"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 9a6 6 0 1 0-12 0c0 5-2 6-2 6h16s-2-1-2-6"/><path d="M10.5 20a2 2 0 0 0 3 0"/></svg><i></i></div>
+  <button class="bell" id="bell" type="button" aria-label="تنبيهات" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 9a6 6 0 1 0-12 0c0 5-2 6-2 6h16s-2-1-2-6"/><path d="M10.5 20a2 2 0 0 0 3 0"/></svg><i id="bellDot"></i></button>
 </div>
 <main>
 <section class="view on" id="home">
@@ -289,7 +306,7 @@ a{color:inherit;text-decoration:none}
     </div>
     <div class="stamp">
       <div class="si" style="background:#2A2340;color:#B49BFF"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3Z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/></svg></div>
-      <div class="st"><span>آخر تحديث للتطبيق</span><b><bdi data-stamp="app"></bdi></b><small>نسخة التطبيق <bdi>1.4</bdi> · جدول المذاكرة · كل يوم لوحده</small></div>
+      <div class="st"><span>آخر تحديث للتطبيق</span><b><bdi data-stamp="app"></bdi></b><small>نسخة التطبيق <bdi>1.5</bdi> · جدول المذاكرة · جرس التنبيهات</small></div>
     </div>
   </div>
   <div class="card">
@@ -304,6 +321,13 @@ a{color:inherit;text-decoration:none}
   </div>
 </section>
 </main>
+<div class="sheet" id="sheet" aria-hidden="true">
+  <div class="sheetbox" role="dialog" aria-label="التنبيهات">
+    <div class="shead"><div><h3>النهاردة</h3><span id="sheetSub"></span></div><button class="sclose" id="sheetClose" type="button" aria-label="اقفل">✕</button></div>
+    <div id="notifList"></div>
+    <p class="sfoot">التنبيهات دي بتتكوّن من اللي على جهازك بس، ومفيش حاجة بتتبعت لأي مكان.</p>
+  </div>
+</div>
 <nav class="tabs" aria-label="التنقل">
   <button class="tab on" data-tab="home" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1v-9Z"/></svg>الرئيسية</button>
   <button class="tab" data-tab="projects" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="4" width="7" height="7" rx="2"/><rect x="14" y="4" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>المشاريع</button>
@@ -311,7 +335,7 @@ a{color:inherit;text-decoration:none}
   <button class="tab" data-tab="me" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c0-3.5 3.1-5.5 7-5.5s7 2 7 5.5"/></svg>حسابي</button>
 </nav>
 <script>
-var DATA_STAMP='22 ديسمبر 2026 · 19:52:01',APP_STAMP='22 ديسمبر 2026 · 19:52:01';
+var DATA_STAMP='22 ديسمبر 2026 · 22:38:24',APP_STAMP='22 ديسمبر 2026 · 22:38:24';
 var VIEWS=['home','projects','links','me','p-khamsat','p-ccna','p-english','p-elyasuo','p-study','p-schedule'];
 var TABOF={'p-khamsat':'projects','p-ccna':'projects','p-english':'projects','p-elyasuo':'projects','p-study':'projects','p-schedule':'projects'};
 var cur='home',from='projects';
@@ -458,6 +482,79 @@ if(jb){jb.addEventListener('click',function(){
   var el=document.getElementById('d'+k);
   if(el){el.scrollIntoView({behavior:'smooth',block:'start'});}
 });}
+
+var CATALOG='https://files.instinct.com/dzbg5m85xrys-ccna';
+var BELLSEEN='hub-bell-seen';
+function todayKey(){var d=new Date();if(d.getHours()<3){d.setDate(d.getDate()-1);}return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);}
+var NICON={
+ cal:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3.5V7M16 3.5V7M3.5 10h17"/></svg>',
+ globe:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 2.5 15.4 0 18M12 3c-2.5 2.6-2.5 15.4 0 18"/></svg>',
+ check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4.5 12.5l5 5L20 6.5"/></svg>',
+ link:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 1 0-5.7-5.7L11.5 7"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 1 0 5.7 5.7L12.5 17"/></svg>'
+};
+function bellItems(){
+  var d=dget(),nx=nextItem(),i,it,k,left=0,total=0,out=[];
+  if(nx){
+    k=dkey(nx.d);
+    for(i=0;i<COURSE.length;i++){it=COURSE[i];if(dkey(it.d)===k){total++;if(d[it.i]){left++;}}}
+    left=total-left;
+  }
+  out.push({ic:'cal',bg:'#2A2340',fg:'#B49BFF',h:'درس الإنجليزي النهاردة',p:'الساعة 9 بالليل · درس جديد وواجب صغير',go:'#p-english'});
+  out.push({ic:'globe',bg:'#1B2E45',fg:'#7FB2E8',h:'مذاكرة CCNA النهاردة',p:nx?('الجاي: '+(nx.d?('Day '+nx.d+' — '):'')+lbl(nx)+' <bdi dir="ltr">'+esc(nx.t)+'</bdi>'):'خلصت الكورس كله، تمام','go':'#p-schedule'});
+  if(nx&&left>0){
+    out.push({ic:'check',bg:'#1C2B2A',fg:'#7FD6C0',h:'فاضل '+left+' من '+total+(nx.d?(' في يوم '+nx.d):''),p:'علّم على اللي خلصته في جدول المذاكرة','go':'#p-schedule'});
+  }
+  out.push({ic:'link',bg:'#1E2A3F',fg:'#8FA6C8',h:'كتالوج الفيديوهات',p:'كل فيديوهات الكورس على صفحة اللينكات',go:CATALOG,ext:1});
+  return out;
+}
+function paintBell(){
+  var list=bellItems(),h='',i,it;
+  for(i=0;i<list.length;i++){
+    it=list[i];
+    h+='<button class="nrow" data-go="'+it.go+'"'+(it.ext?' data-ext="1"':'')+' type="button">'
+      +'<span class="ico" style="background:'+it.bg+';color:'+it.fg+'">'+NICON[it.ic]+'</span>'
+      +'<span class="t"><h4>'+it.h+'</h4><p>'+it.p+'</p></span><span class="go">'+(it.ext?'↗':'›')+'</span></button>';
+  }
+  document.getElementById('notifList').innerHTML=h;
+  document.getElementById('sheetSub').textContent=list.length+' حاجات';
+  var dot=document.getElementById('bellDot');
+  if(dot){
+    var seen='';try{seen=localStorage.getItem(BELLSEEN)||'';}catch(e){}
+    dot.style.display=(seen===todayKey())?'none':'';
+  }
+}
+function openSheet(){
+  paintBell();
+  var sh=document.getElementById('sheet');
+  sh.classList.add('on');sh.setAttribute('aria-hidden','false');
+  var b=document.getElementById('bell');if(b){b.setAttribute('aria-expanded','true');}
+  try{localStorage.setItem(BELLSEEN,todayKey());}catch(e){}
+  var dot=document.getElementById('bellDot');if(dot){dot.style.display='none';}
+}
+function closeSheet(){
+  var sh=document.getElementById('sheet');
+  sh.classList.remove('on');sh.setAttribute('aria-hidden','true');
+  var b=document.getElementById('bell');if(b){b.setAttribute('aria-expanded','false');}
+}
+var bellEl=document.getElementById('bell');
+if(bellEl){bellEl.addEventListener('click',function(e){e.stopPropagation();openSheet();});}
+var scEl=document.getElementById('sheetClose');
+if(scEl){scEl.addEventListener('click',closeSheet);}
+var sheetEl=document.getElementById('sheet');
+if(sheetEl){
+  sheetEl.addEventListener('click',function(e){
+    if(e.target===sheetEl){closeSheet();return;}
+    var row=e.target.closest('[data-go]');
+    if(row){
+      var go=row.getAttribute('data-go');
+      if(row.getAttribute('data-ext')){window.open(go,'_blank','noopener');return;}
+      closeSheet();
+      location.hash=go;
+    }
+  });
+}
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){closeSheet();}});
+paintBell();
 </script>
 </body>
 </html>
