@@ -97,6 +97,18 @@ a{color:inherit;text-decoration:none}
 .stamp .st span{display:block;font-size:11px;color:var(--mut)}
 .stamp .st b{font-size:13.5px;font-weight:600;display:block;letter-spacing:.2px}
 .stamp .st small{display:block;font-size:10px;color:#6E7B8E;margin-top:1px}
+
+.blk{display:flex;align-items:center;gap:11px;width:100%;background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:11px 13px;margin-bottom:8px;font:inherit;color:inherit;text-align:start;cursor:pointer}
+.blk .bx{width:18px;height:18px;border-radius:6px;border:1.6px solid #3A465A;flex:0 0 auto;display:grid;place-items:center}
+.blk .bx svg{width:11px;height:11px;color:#0B0F17;opacity:0}
+.blk .tx{flex:1;min-width:0;font-size:12.5px;line-height:1.6}
+.blk .tm{flex:0 0 auto;font-size:11px;color:var(--mut);letter-spacing:.2px}
+.blk.on{border-color:#2B3A5C;background:#16203A}
+.blk.on .bx{background:linear-gradient(140deg,#6D8BFF,#9B7BFF);border-color:transparent}
+.blk.on .bx svg{opacity:1}
+.blk.on .tx{color:#93A1B5}
+.brk{display:flex;align-items:center;gap:9px;margin:0 3px 9px;font-size:10.5px;color:#5E6A7C}
+.brk:before{content:"";width:3px;height:3px;border-radius:50%;background:#3A465A;flex:0 0 auto}
 </style>
 </head>
 <body>
@@ -151,7 +163,8 @@ a{color:inherit;text-decoration:none}
 <section class="view" id="p-ccna">
 <div class="backbar"><a class="back" data-back href="#projects"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M10 6l6 6-6 6"/></svg><span>المشاريع</span></a></div>
 <div class="phead"><div class="ico" style="background:#1B2E45;color:#7FB2E8"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 2.5 15.4 0 18M12 3c-2.5 2.6-2.5 15.4 0 18"/></svg></div><div class="t"><h2>كورس CCNA</h2><p>محاضرة وبعدها لابها · المذاكرة 8 بالليل</p></div><span class="badge b-live">شغال</span></div>
-<div class="card"><div class="kv" style="border-top:0"><span>التقدم</span><b><bdi>54</bdi> من <bdi>126</bdi> فيديو</b></div>
+<a class="row" href="#p-schedule" style="margin:0 18px 12px"><div class="ico" style="background:#1B2E45;color:#7FB2E8"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3 2"/></svg></div><div class="t"><h4>جدول المذاكرة</h4><p>6 ساعات في اليوم · علّم على اللي خلصته</p></div><span class="arw">›</span></a>
+<div class="card"><div class="kv" style="border-top:0"><span>المرفوع على القناة</span><b><bdi>54</bdi> من <bdi>126</bdi> فيديو</b></div>
 <div class="prog"><i></i></div>
 <ul style="margin-top:6px">
 <li><b>على صفحة اللينكات:</b> <bdi>54</bdi> فيديو لحد يوم <bdi>28</bdi>.</li>
@@ -188,9 +201,34 @@ a{color:inherit;text-decoration:none}
 </ul>
 <a class="copy" href="#links">كل اللينكات</a></div>
 </section>
+<section class="view" id="p-schedule">
+<div class="backbar"><a class="back" href="#p-ccna"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M10 6l6 6-6 6"/></svg><span>كورس CCNA</span></a></div>
+<div class="phead"><div class="ico" style="background:#1B2E45;color:#7FB2E8"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3 2"/></svg></div><div class="t"><h2>جدول المذاكرة</h2><p>CCNA بس لحد ما تخلصه · 6 ساعات في اليوم</p></div><span class="badge b-live">شغال</span></div>
+<div class="card">
+<div class="kv" style="border-top:0"><span>إنت في</span><b>يوم <bdi id="dayNo">1</bdi></b></div>
+<div class="kv"><span>الفيديوهات اللي خلصتها</span><b><bdi id="vidDone">0</bdi> من <bdi>126</bdi></b></div>
+<div class="prog" style="margin-top:2px"><i id="vidBar" style="width:0%"></i></div>
+<ul style="margin-top:10px">
+<li><b>بيزيد لوحده:</b> كل ما تعلّم على محاضرة أو لاب، بيتحسب فيديو، والمحاضرة بتنقلك ليوم جديد.</li>
+<li><b>المرحلة الأولى:</b> CCNA خالص. مفيش Linux ولا TryHackMe لحد ما تخلصه.</li>
+</ul>
+</div>
+<div class="card">
+<h4>النهاردة</h4>
+<p class="meta"><bdi id="dayName"></bdi> · <bdi id="dayCount"></bdi></p>
+<div id="dayBlocks"></div>
+</div>
+<div class="card">
+<h4 id="otherTitle">الجمعة</h4>
+<p class="meta" id="otherMeta">يوم المشروع والمراجعة</p>
+<ul id="otherList"></ul>
+</div>
+<p class="note">علّم على اللي خلصته، والتطبيق بيفضل فاكره. كل يوم جديد بيبدأ من الأول، والعلّم بيتخزن على جهازك بس.</p>
+</section>
 <section class="view" id="links">
   <p class="grp">كورس CCNA</p>
   <a class="lk" href="https://files.instinct.com/dzbg5m85xrys-ccna"><span class="dot"></span><div><b>صفحة لينكات الكورس</b><small><bdi>54</bdi> فيديو، محاضرات ولابات بالترتيب</small></div><span class="arw">›</span></a>
+  <a class="lk" href="#p-schedule"><span class="dot"></span><div><b>جدول المذاكرة</b><small>6 ساعات في اليوم · علّم على اللي خلصته</small></div><span class="arw">›</span></a>
   <a class="lk" href="https://files.instinct.com/1mwsolascx27-a1"><span class="dot"></span><div><b>خطة المذاكرة</b><small>تقسيم الكورس على أيام</small></div><span class="arw">›</span></a>
   <a class="lk" href="https://www.youtube.com/@elyasuo1"><span class="dot"></span><div><b>القناة على يوتيوب</b><small>الفيديوهات خاصة، بتفتح بحسابك</small></div><span class="arw">›</span></a>
   <p class="grp">القياسات الكهربية</p>
@@ -224,7 +262,7 @@ a{color:inherit;text-decoration:none}
     </div>
     <div class="stamp">
       <div class="si" style="background:#2A2340;color:#B49BFF"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3Z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/></svg></div>
-      <div class="st"><span>آخر تحديث للتطبيق</span><b><bdi data-stamp="app"></bdi></b><small>نسخة التطبيق <bdi>1.1</bdi> · تصميم وصفحات المشاريع</small></div>
+      <div class="st"><span>آخر تحديث للتطبيق</span><b><bdi data-stamp="app"></bdi></b><small>نسخة التطبيق <bdi>1.2</bdi> · جدول مذاكرة CCNA</small></div>
     </div>
   </div>
   <div class="card">
@@ -246,9 +284,9 @@ a{color:inherit;text-decoration:none}
   <button class="tab" data-tab="me" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c0-3.5 3.1-5.5 7-5.5s7 2 7 5.5"/></svg>حسابي</button>
 </nav>
 <script>
-var DATA_STAMP='22 ديسمبر 2026 · 00:36:37',APP_STAMP='22 ديسمبر 2026 · 01:21:04';
-var VIEWS=['home','projects','links','me','p-khamsat','p-ccna','p-english','p-elyasuo','p-study'];
-var TABOF={'p-khamsat':'projects','p-ccna':'projects','p-english':'projects','p-elyasuo':'projects','p-study':'projects'};
+var DATA_STAMP='22 ديسمبر 2026 · 19:32:46',APP_STAMP='22 ديسمبر 2026 · 19:32:46';
+var VIEWS=['home','projects','links','me','p-khamsat','p-ccna','p-english','p-elyasuo','p-study','p-schedule'];
+var TABOF={'p-khamsat':'projects','p-ccna':'projects','p-english':'projects','p-elyasuo':'projects','p-study':'projects','p-schedule':'projects'};
 var cur='home',from='projects';
 var BIO='طالب هندسة حاسبات في جامعة المنوفية الأهلية، وأعمل أيضاً في إعداد وتنسيق مستندات وجداول الإدارة والمحاسبة لمصنع. أتعامل يومياً مع Word وExcel وPowerPoint بالعربية والإنجليزية، وأهتم بتفاصيل التنسيق والتسليم. أوضح نطاق الخدمة وحدودها قبل بدء التنفيذ، وأراجع العمل قبل تسليمه حتى يخرج جاهزاً للاستخدام المباشر.';
 function show(id){
@@ -302,6 +340,77 @@ var ib=document.getElementById('install');
 if(ib){ib.addEventListener('click',function(){if(deferred){deferred.prompt();deferred=null;ib.hidden=true;}});}
 var _d=document.querySelectorAll('[data-stamp="data"]');for(var _i=0;_i<_d.length;_i++){_d[_i].textContent=DATA_STAMP;}
 var _a=document.querySelectorAll('[data-stamp="app"]');for(var _j=0;_j<_a.length;_j++){_a[_j].textContent=APP_STAMP;}
+
+var DAYS=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+var MONTHS=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+var TICK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+var PLAN={
+wd:[{t:'18:00–19:30',x:'محاضرة جديدة + ملاحظات'},
+{t:'19:30–19:45',x:'بريك 15 دقيقة',b:1},
+{t:'19:45–21:00',x:'لاب على Packet Tracer'},
+{t:'21:00–21:30',x:'الإنجليزي معايا'},
+{t:'21:30–22:00',x:'بريك',b:1},
+{t:'22:00–23:30',x:'تمارين subnetting وأسئلة'},
+{t:'23:30–00:00',x:'بريك',b:1},
+{t:'00:00–01:30',x:'مراجعة اليوم + كويز سريع على اللي فات'}],
+fri:[{t:'10:00–12:00',x:'لاب كبير — تجمّع فيه اللي اتعلمته في الأسبوع'},
+{t:'13:00–15:00',x:'مراجعة الأسبوع + كويز شامل'},
+{t:'18:00–18:30',x:'الإنجليزي معايا'}]};
+function sday(){var d=new Date();if(d.getHours()<3){d.setDate(d.getDate()-1);}return d;}
+var SD=sday(),ISFRI=SD.getDay()===5;
+var SKEY='hub-sched-'+SD.getFullYear()+'-'+('0'+(SD.getMonth()+1)).slice(-2)+'-'+('0'+SD.getDate()).slice(-2);
+function sget(){try{return JSON.parse(localStorage.getItem(SKEY)||'{}');}catch(e){return {};}}
+function sset(o){try{localStorage.setItem(SKEY,JSON.stringify(o));}catch(e){}}
+function drawDay(){
+  var plan=ISFRI?PLAN.fri:PLAN.wd,st=sget(),h='',n=0,c=0,i,b,on;
+  for(i=0;i<plan.length;i++){
+    b=plan[i];
+    if(b.b){h+='<div class="brk"><span>'+b.x+'</span></div>';continue;}
+    n++;on=!!st['b'+i];if(on){c++;}
+    h+='<button class="blk'+(on?' on':'')+'" data-blk="b'+i+'" type="button"><span class="bx">'+TICK+'</span><span class="tx">'+b.x+'</span><span class="tm" dir="ltr">'+b.t+'</span></button>';
+  }
+  document.getElementById('dayBlocks').innerHTML=h;
+  document.getElementById('dayName').textContent=DAYS[SD.getDay()]+' '+SD.getDate()+' '+MONTHS[SD.getMonth()];
+  document.getElementById('dayCount').textContent=(n&&c===n)?'خلصت النهاردة كله':(c+' من '+n+' خلصوا');
+}
+function tally(){
+  var lec=0,lab=0,i,k,d,st;
+  try{
+    for(i=0;i<localStorage.length;i++){
+      k=localStorage.key(i);
+      if(!k||k.indexOf('hub-sched-')!==0){continue;}
+      d=new Date(k.slice(10)+'T12:00:00');
+      if(isNaN(d.getTime())||d.getDay()===5){continue;}
+      try{st=JSON.parse(localStorage.getItem(k)||'{}');}catch(e){continue;}
+      if(st.b0){lec++;}
+      if(st.b2){lab++;}
+    }
+  }catch(e){}
+  return {lec:lec,lab:lab};
+}
+function drawProg(){
+  var t=tally(),n=t.lec+t.lab;
+  if(n>126){n=126;}
+  var el=document.getElementById('vidDone'),bar=document.getElementById('vidBar'),dn=document.getElementById('dayNo');
+  if(el){el.textContent=n;}
+  if(bar){bar.style.width=(n/126*100).toFixed(1)+'%';}
+  if(dn){dn.textContent=t.lec+1;}
+}
+function drawOther(){
+  var plan=ISFRI?PLAN.wd:PLAN.fri,li='',i,b;
+  for(i=0;i<plan.length;i++){b=plan[i];li+='<li'+(b.b?' style="color:#6E7B8E"':'')+'><b dir="ltr">'+b.t+'</b> '+b.x+'</li>';}
+  document.getElementById('otherTitle').textContent=ISFRI?'السبت – الخميس':'الجمعة';
+  document.getElementById('otherMeta').textContent=ISFRI?'6 ساعات وربع مع البريك':'يوم المشروع والمراجعة';
+  document.getElementById('otherList').innerHTML=li;
+}
+drawDay();drawOther();drawProg();
+document.addEventListener('click',function(e){
+  var t=e.target.closest('[data-blk]');
+  if(!t){return;}
+  var st=sget(),id=t.getAttribute('data-blk');
+  if(st[id]){delete st[id];}else{st[id]=1;}
+  sset(st);drawDay();drawProg();
+});
 </script>
 </body>
 </html>
