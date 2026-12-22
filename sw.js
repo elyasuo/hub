@@ -1,4 +1,4 @@
-var CACHE='hub-v5';
+var CACHE='hub-v6';
 var FILES=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
 self.addEventListener('install',function(e){
   e.waitUntil(caches.open(CACHE).then(function(c){return c.addAll(FILES);}).then(function(){return self.skipWaiting();}));
@@ -23,7 +23,7 @@ self.addEventListener('fetch',function(e){
   if(u.origin!==location.origin){return;}
   if(e.request.mode==='navigate'){
     e.respondWith(
-      fetch(new Request(u.href,{cache:'no-store',credentials:'same-origin',redirect:'follow'}))
+      fetch(new Request(u.origin+u.pathname+(u.search?u.search+'&':'?')+'b='+Date.now(),{cache:'no-store',credentials:'same-origin',redirect:'follow'}))
         .then(function(res){
           if(res&&res.ok){var copy=res.clone();caches.open(CACHE).then(function(c){c.put('./index.html',copy);});}
           return res;
