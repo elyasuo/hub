@@ -209,7 +209,7 @@ a{color:inherit;text-decoration:none}
 <div class="backbar"><a class="back" href="#p-ccna"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M10 6l6 6-6 6"/></svg><span>كورس CCNA</span></a></div>
 <div class="phead"><div class="ico" style="background:#1B2E45;color:#7FB2E8"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3 2"/></svg></div><div class="t"><h2>جدول المذاكرة</h2><p>CCNA بس لحد ما تخلصه · 6 ساعات في اليوم</p></div><span class="badge b-live">شغال</span></div>
 <div class="card">
-<div class="kv" style="border-top:0"><span>إنت في</span><b>يوم <bdi id="dayNo">1</bdi></b></div>
+<div class="kv" style="border-top:0"><span>إنت في</span><b><bdi id="dayVal">يوم 1</bdi></b></div>
 <div class="kv"><span>الفيديوهات اللي خلصتها</span><b><bdi id="vidDone">0</bdi> من <bdi>126</bdi></b></div>
 <div class="prog" style="margin-top:2px"><i id="vidBar" style="width:0%"></i></div>
 <p class="meta" id="nextUp" style="margin:10px 0 0"></p>
@@ -305,7 +305,7 @@ a{color:inherit;text-decoration:none}
   <button class="tab" data-tab="me" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c0-3.5 3.1-5.5 7-5.5s7 2 7 5.5"/></svg>حسابي</button>
 </nav>
 <script>
-var DATA_STAMP='22 ديسمبر 2026 · 19:36:16',APP_STAMP='22 ديسمبر 2026 · 19:36:16';
+var DATA_STAMP='22 ديسمبر 2026 · 19:39:53',APP_STAMP='22 ديسمبر 2026 · 19:39:53';
 var VIEWS=['home','projects','links','me','p-khamsat','p-ccna','p-english','p-elyasuo','p-study','p-schedule'];
 var TABOF={'p-khamsat':'projects','p-ccna':'projects','p-english':'projects','p-elyasuo':'projects','p-study':'projects','p-schedule':'projects'};
 var cur='home',from='projects';
@@ -379,8 +379,9 @@ function drawProg(){
   for(i=0;i<COURSE.length;i++){if(d[COURSE[i].i]){n++;}}
   el=document.getElementById('vidDone');if(el){el.textContent=n;}
   bar=document.getElementById('vidBar');if(bar){bar.style.width=(n/COURSE.length*100).toFixed(1)+'%';}
-  dn=document.getElementById('dayNo');
-  if(dn){dn.textContent=nx?(nx.d||'المراجعة'):'خلصت';}
+  dn=document.getElementById('dayVal');
+  if(dn){dn.textContent=nx?(nx.d?('يوم '+nx.d):'المراجعة'):'خلصت الكورس';}
+  var jb2=document.getElementById('jump');if(jb2){jb2.style.display=nx?'':'none';}
   nu=document.getElementById('nextUp');
   if(nu){
     if(nx){nu.innerHTML='الجاي: '+(nx.d?'<bdi>Day '+nx.d+'</bdi> — ':'')+lbl(nx)+' <bdi dir="ltr">'+esc(nx.t)+'</bdi>';}
