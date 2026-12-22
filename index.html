@@ -108,11 +108,17 @@ a{color:inherit;text-decoration:none}
 .vid.on .bx{background:linear-gradient(140deg,#6D8BFF,#9B7BFF);border-color:transparent}
 .vid.on .bx svg{opacity:1}
 .vid.on .tx span{color:#93A1B5}
-.dgrp{margin-top:16px}
+.dgrp{margin-top:10px}
 .dgrp:first-child{margin-top:8px}
-.dhead{display:flex;align-items:center;justify-content:space-between;margin:0 2px 7px}
-.dhead b{font-size:12.5px;font-weight:700;letter-spacing:.4px}
-.dhead .now{font-size:10px;font-weight:600;color:#9DB2FF;background:rgba(109,139,255,.16);padding:3px 9px;border-radius:99px}
+.dhead{display:flex;align-items:center;justify-content:space-between;width:100%;background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:11px 13px;font:inherit;color:inherit;text-align:start;cursor:pointer}
+.dgrp.open .dhead{border-color:#2B3A5C;background:#151E33;border-bottom-left-radius:6px;border-bottom-right-radius:6px}
+.dhead .dn{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;letter-spacing:.4px}
+.dhead .now{font-size:10px;font-weight:600;color:#9DB2FF;background:rgba(109,139,255,.16);padding:3px 9px;border-radius:99px;letter-spacing:0;font-style:normal}
+.dhead .dc{display:flex;align-items:center;gap:9px;font-size:11px;color:var(--mut)}
+.dhead .chv{width:16px;height:16px;color:#7C8AA0;transition:transform .18s ease}
+.dgrp.open .dhead .chv{transform:rotate(-90deg)}
+.dbody{display:none;padding:9px 4px 4px}
+.dgrp.open .dbody{display:block}
 </style>
 </head>
 <body>
@@ -283,7 +289,7 @@ a{color:inherit;text-decoration:none}
     </div>
     <div class="stamp">
       <div class="si" style="background:#2A2340;color:#B49BFF"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3Z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/></svg></div>
-      <div class="st"><span>آخر تحديث للتطبيق</span><b><bdi data-stamp="app"></bdi></b><small>نسخة التطبيق <bdi>1.3</bdi> · جدول المذاكرة بالفيديوهات</small></div>
+      <div class="st"><span>آخر تحديث للتطبيق</span><b><bdi data-stamp="app"></bdi></b><small>نسخة التطبيق <bdi>1.4</bdi> · جدول المذاكرة · كل يوم لوحده</small></div>
     </div>
   </div>
   <div class="card">
@@ -305,7 +311,7 @@ a{color:inherit;text-decoration:none}
   <button class="tab" data-tab="me" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c0-3.5 3.1-5.5 7-5.5s7 2 7 5.5"/></svg>حسابي</button>
 </nav>
 <script>
-var DATA_STAMP='22 ديسمبر 2026 · 19:44:37',APP_STAMP='22 ديسمبر 2026 · 19:44:37';
+var DATA_STAMP='22 ديسمبر 2026 · 19:47:01',APP_STAMP='22 ديسمبر 2026 · 19:47:01';
 var VIEWS=['home','projects','links','me','p-khamsat','p-ccna','p-english','p-elyasuo','p-study','p-schedule'];
 var TABOF={'p-khamsat':'projects','p-ccna':'projects','p-english':'projects','p-elyasuo':'projects','p-study':'projects','p-schedule':'projects'};
 var cur='home',from='projects';
@@ -376,7 +382,9 @@ var _d=document.querySelectorAll('[data-stamp="data"]');for(var _i=0;_i<_d.lengt
 var _a=document.querySelectorAll('[data-stamp="app"]');for(var _j=0;_j<_a.length;_j++){_a[_j].textContent=APP_STAMP;}
 
 var COURSE=[{"i":1,"d":1,"k":"lecture","t":"Network Devices"},{"i":2,"d":1,"k":"extra","t":"Anki Flashcards"},{"i":3,"d":1,"k":"lab","t":"Packet Tracer Introduction"},{"i":4,"d":2,"k":"lecture","t":"Interfaces and Cables"},{"i":5,"d":2,"k":"lab","t":"Connecting Devices"},{"i":6,"d":3,"k":"lecture","t":"How the TCP/IP Model Actually Works"},{"i":7,"d":3,"k":"lab","t":"OSI Model"},{"i":8,"d":4,"k":"lecture","t":"Intro to the CLI"},{"i":9,"d":4,"k":"lab","t":"Basic Device Security"},{"i":10,"d":5,"k":"lecture","t":"Ethernet LAN Switching (Part 1)"},{"i":11,"d":6,"k":"lecture","t":"Ethernet LAN Switching (Part 2)"},{"i":12,"d":6,"k":"lab","t":"Analyzing Ethernet Switching"},{"i":13,"d":7,"k":"lecture","t":"IPv4 Addressing (Part 1)"},{"i":14,"d":8,"k":"lecture","t":"IPv4 Addressing (Part 2)"},{"i":15,"d":8,"k":"lab","t":"Configuring IP Addresses"},{"i":16,"d":9,"k":"lecture","t":"Switch Interfaces"},{"i":17,"d":9,"k":"lab","t":"Configuring Interfaces"},{"i":18,"d":10,"k":"lecture","t":"IPv4 Header"},{"i":19,"d":11,"k":"lecture","t":"Routing Fundamentals","p":"1"},{"i":20,"d":11,"k":"lecture","t":"Static Routing","p":"2"},{"i":21,"d":11,"k":"lab","t":"Configuring Static Routes","n":"1"},{"i":22,"d":11,"k":"lab","t":"Troubleshooting Static Routes","n":"2"},{"i":23,"d":12,"k":"lecture","t":"The Life of a Packet"},{"i":24,"d":12,"k":"lab","t":"Life of a Packet"},{"i":25,"d":13,"k":"lecture","t":"Subnetting (Part 1)"},{"i":26,"d":14,"k":"lecture","t":"Subnetting (Part 2)"},{"i":27,"d":15,"k":"lecture","t":"Subnetting (Part 3 - VLSM)"},{"i":28,"d":15,"k":"lab","t":"Subnetting (VLSM)"},{"i":29,"d":16,"k":"lecture","t":"VLANs (Part 1)"},{"i":30,"d":16,"k":"lab","t":"VLANs (Part 1)"},{"i":31,"d":17,"k":"lecture","t":"VLANs (Part 2)"},{"i":32,"d":17,"k":"lab","t":"VLANs (Part 2)"},{"i":33,"d":18,"k":"lecture","t":"VLANs (Part 3)"},{"i":34,"d":18,"k":"lab","t":"VLANs (Part 3)"},{"i":35,"d":19,"k":"lecture","t":"DTP/VTP"},{"i":36,"d":19,"k":"lab","t":"DTP/VTP"},{"i":37,"d":20,"k":"lecture","t":"Spanning Tree Protocol (Part 1)"},{"i":38,"d":20,"k":"lab","t":"Analyzing STP"},{"i":39,"d":21,"k":"lecture","t":"Spanning Tree Protocol (Part 2)"},{"i":40,"d":21,"k":"lecture","t":"PortFast (STP Toolkit)","p":"1"},{"i":41,"d":21,"k":"lecture","t":"BPDU Guard & BPDU Filter (STP Toolkit)","p":"2"},{"i":42,"d":21,"k":"lecture","t":"Root Guard (STP Toolkit)","p":"3"},{"i":43,"d":21,"k":"lecture","t":"Loop Guard (STP Toolkit)","p":"4"},{"i":44,"d":21,"k":"lab","t":"Configuring STP (PVST+)"},{"i":45,"d":22,"k":"lecture","t":"Rapid Spanning Tree Protocol"},{"i":46,"d":22,"k":"lab","t":"Rapid STP"},{"i":47,"d":23,"k":"lecture","t":"EtherChannel"},{"i":48,"d":23,"k":"lab","t":"Configuring EtherChannel"},{"i":49,"d":24,"k":"lecture","t":"Dynamic Routing"},{"i":50,"d":24,"k":"lab","t":"Floating Static Routes"},{"i":51,"d":25,"k":"lecture","t":"RIP & EIGRP"},{"i":52,"d":25,"k":"lab","t":"Configuring EIGRP"},{"i":53,"d":26,"k":"lecture","t":"OSPF Part 1"},{"i":54,"d":26,"k":"lab","t":"Configuring OSPF (1)"},{"i":55,"d":27,"k":"lecture","t":"OSPF Part 2"},{"i":56,"d":27,"k":"lab","t":"Configuring OSPF (2)"},{"i":57,"d":28,"k":"lecture","t":"OSPF Part 3"},{"i":58,"d":28,"k":"lab","t":"Configuring OSPF (3)"},{"i":59,"d":29,"k":"lecture","t":"First Hop Redundancy Protocols"},{"i":60,"d":29,"k":"lab","t":"Configuring HSRP"},{"i":61,"d":30,"k":"lecture","t":"TCP & UDP"},{"i":62,"d":30,"k":"lab","t":"Wireshark Demo (TCP/UDP)"},{"i":63,"d":31,"k":"lecture","t":"IPv6 Part 1"},{"i":64,"d":31,"k":"lab","t":"Configuring IPv6 (Part 1)"},{"i":65,"d":32,"k":"lecture","t":"IPv6 Part 2"},{"i":66,"d":32,"k":"lab","t":"Configuring IPv6 (Part 2)"},{"i":67,"d":33,"k":"lecture","t":"IPv6 Part 3"},{"i":68,"d":33,"k":"lab","t":"Configuring IPv6 (Part 3)"},{"i":69,"d":34,"k":"lecture","t":"Standard ACLs"},{"i":70,"d":34,"k":"lab","t":"Standard ACLs"},{"i":71,"d":35,"k":"lecture","t":"Extended ACLs"},{"i":72,"d":35,"k":"lab","t":"Extended ACLs"},{"i":73,"d":36,"k":"lecture","t":"CDP & LLDP"},{"i":74,"d":36,"k":"lab","t":"CDP & LLDP"},{"i":75,"d":37,"k":"lecture","t":"NTP"},{"i":76,"d":37,"k":"lab","t":"NTP"},{"i":77,"d":38,"k":"lecture","t":"DNS"},{"i":78,"d":38,"k":"lab","t":"DNS"},{"i":79,"d":39,"k":"lecture","t":"DHCP"},{"i":80,"d":39,"k":"lab","t":"DHCP"},{"i":81,"d":40,"k":"lecture","t":"SNMP"},{"i":82,"d":40,"k":"lab","t":"SNMP"},{"i":83,"d":41,"k":"lecture","t":"Syslog"},{"i":84,"d":41,"k":"lab","t":"Syslog"},{"i":85,"d":42,"k":"lecture","t":"SSH"},{"i":86,"d":42,"k":"lab","t":"SSH"},{"i":87,"d":43,"k":"lecture","t":"FTP & TFTP"},{"i":88,"d":43,"k":"lab","t":"FTP & TFTP"},{"i":89,"d":44,"k":"lecture","t":"NAT (Part 1)"},{"i":90,"d":44,"k":"lab","t":"Static NAT"},{"i":91,"d":45,"k":"lecture","t":"NAT (part 2)"},{"i":92,"d":45,"k":"lab","t":"Dynamic NAT"},{"i":93,"d":46,"k":"lecture","t":"QoS (Part 1)"},{"i":94,"d":46,"k":"lab","t":"Voice VLANs"},{"i":95,"d":47,"k":"lecture","t":"QoS (Part 2)"},{"i":96,"d":47,"k":"lab","t":"QoS"},{"i":97,"d":48,"k":"lecture","t":"Security Fundamentals"},{"i":98,"d":48,"k":"lab","t":"Kali Linux Demo"},{"i":99,"d":49,"k":"lecture","t":"Port Security"},{"i":100,"d":49,"k":"lab","t":"Port Security"},{"i":101,"d":50,"k":"lecture","t":"DHCP Snooping"},{"i":102,"d":50,"k":"lab","t":"DHCP Snooping"},{"i":103,"d":51,"k":"lecture","t":"Dynamic ARP Inspection"},{"i":104,"d":51,"k":"lab","t":"Dynamic ARP Inspection"},{"i":105,"d":52,"k":"lecture","t":"LAN Architectures"},{"i":106,"d":52,"k":"lab","t":"STP & FHRP Synchronization"},{"i":107,"d":53,"k":"lecture","t":"WAN Architectures"},{"i":108,"d":53,"k":"lab","t":"GRE Tunnels"},{"i":109,"d":54,"k":"lecture","t":"Virtualization & Cloud","p":"1"},{"i":110,"d":54,"k":"lecture","t":"Containers","p":"2"},{"i":111,"d":54,"k":"lecture","t":"VRF","p":"3"},{"i":112,"d":54,"k":"lab","t":"Oracle VirtualBox"},{"i":113,"d":55,"k":"lecture","t":"Wireless Fundamentals"},{"i":114,"d":56,"k":"lecture","t":"Wireless Architectures"},{"i":115,"d":57,"k":"lecture","t":"Wireless Security"},{"i":116,"d":58,"k":"lecture","t":"Wireless Configuration"},{"i":117,"d":58,"k":"lab","t":"Wireless LANs"},{"i":118,"d":59,"k":"lecture","t":"Intro to Network Automation","p":"1"},{"i":119,"d":59,"k":"lecture","t":"AI & Machine Learning","p":"2"},{"i":120,"d":60,"k":"lecture","t":"JSON, XML, & YAML"},{"i":121,"d":61,"k":"lecture","t":"REST APIs"},{"i":122,"d":61,"k":"lecture","t":"REST API Authentication","p":"2"},{"i":123,"d":62,"k":"lecture","t":"Software-Defined Networking"},{"i":124,"d":63,"k":"lecture","t":"Ansible, Puppet, & Chef","p":"1"},{"i":125,"d":63,"k":"lecture","t":"Terraform","p":"2"},{"i":126,"d":null,"k":"mega","t":"Complete Network Configuration // CCNA Mega Lab! / OSPF, VLANs, STP, DHCP, Security, Wireless + more"}];
-var DKEY='hub-ccna-done',TICK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+var DKEY='hub-ccna-done',OPEN={},INIT=0;
+var TICK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+var CHEV='<svg class="chv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 6l-6 6 6 6"/></svg>';
 function esc(x){return String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
 function dget(){try{return JSON.parse(localStorage.getItem(DKEY)||'{}');}catch(e){return {};}}
 function dset(o){try{localStorage.setItem(DKEY,JSON.stringify(o));}catch(e){}}
@@ -387,6 +395,7 @@ function lbl(it){
   return k;
 }
 function nextItem(){var d=dget(),i;for(i=0;i<COURSE.length;i++){if(!d[COURSE[i].i]){return COURSE[i];}}return null;}
+function dkey(d){return d?String(d):'end';}
 function drawProg(){
   var d=dget(),n=0,i,el,bar,dn,nu,nx=nextItem();
   for(i=0;i<COURSE.length;i++){if(d[COURSE[i].i]){n++;}}
@@ -402,31 +411,53 @@ function drawProg(){
   }
 }
 function drawDays(){
-  var d=dget(),h='',last=null,i,it,on,nx=nextItem();
+  var done=dget(),i,it,cnt={},nx=nextItem(),k,c,html='',cur=null,on;
+  if(!INIT){OPEN[dkey(nx?nx.d:null)]=1;INIT=1;}
   for(i=0;i<COURSE.length;i++){
-    it=COURSE[i];
-    if(it.d!==last){
-      if(last!==null){h+='</div>';}
-      h+='<div class="dgrp" id="d'+(it.d||'end')+'"><div class="dhead"><b>'+(it.d?('Day '+it.d):'المراجعة')+'</b>'+(nx&&it.d===nx.d?'<span class="now">الجاي</span>':'')+'</div>';
-      last=it.d;
-    }
-    on=!!d[it.i];
-    h+='<button class="vid'+(on?' on':'')+'" data-v="'+it.i+'" type="button"><span class="bx">'+TICK+'</span><span class="tx"><b>'+lbl(it)+'</b><span dir="ltr">'+esc(it.t)+'</span></span></button>';
+    it=COURSE[i];k=dkey(it.d);
+    if(!cnt[k]){cnt[k]=[0,0];}
+    cnt[k][1]++;
+    if(done[it.i]){cnt[k][0]++;}
   }
-  if(last!==null){h+='</div>';}
-  document.getElementById('dayList').innerHTML=h;
+  for(i=0;i<COURSE.length;i++){
+    it=COURSE[i];k=dkey(it.d);
+    if(k!==cur){
+      if(cur!==null){html+='</div></div>';}
+      c=cnt[k];
+      html+='<div class="dgrp'+(OPEN[k]?' open':'')+'" id="d'+k+'">'
+        +'<button class="dhead" data-d="'+k+'" type="button" aria-expanded="'+(OPEN[k]?'true':'false')+'">'
+        +'<span class="dn">'+(it.d?('Day '+it.d):'المراجعة')+((nx&&dkey(nx.d)===k)?' <i class="now">الجاي</i>':'')+'</span>'
+        +'<span class="dc"><bdi>'+c[0]+'/'+c[1]+'</bdi>'+CHEV+'</span></button><div class="dbody">';
+      cur=k;
+    }
+    on=!!done[it.i];
+    html+='<button class="vid'+(on?' on':'')+'" data-v="'+it.i+'" type="button"><span class="bx">'+TICK+'</span><span class="tx"><b>'+lbl(it)+'</b><span dir="ltr">'+esc(it.t)+'</span></span></button>';
+  }
+  if(cur!==null){html+='</div></div>';}
+  document.getElementById('dayList').innerHTML=html;
   drawProg();
 }
 drawDays();
 document.addEventListener('click',function(e){
-  var t=e.target.closest('[data-v]');
-  if(!t){return;}
-  var d=dget(),id=t.getAttribute('data-v');
-  if(d[id]){delete d[id];}else{d[id]=1;}
-  dset(d);drawDays();
+  var v=e.target.closest('[data-v]');
+  if(v){
+    var d=dget(),id=v.getAttribute('data-v');
+    if(d[id]){delete d[id];}else{d[id]=1;}
+    dset(d);drawDays();return;
+  }
+  var h=e.target.closest('[data-d]');
+  if(h){
+    var kk=h.getAttribute('data-d'),g=document.getElementById('d'+kk);
+    if(g){var o=g.classList.toggle('open');OPEN[kk]=o?1:0;h.setAttribute('aria-expanded',o?'true':'false');}
+  }
 });
 var jb=document.getElementById('jump');
-if(jb){jb.addEventListener('click',function(){var nx=nextItem();var el=document.getElementById('d'+(nx?(nx.d||'end'):'end'));if(el){el.scrollIntoView({behavior:'smooth',block:'start'});}});}
+if(jb){jb.addEventListener('click',function(){
+  var nx=nextItem(),k=dkey(nx?nx.d:null);
+  OPEN[k]=1;drawDays();
+  var el=document.getElementById('d'+k);
+  if(el){el.scrollIntoView({behavior:'smooth',block:'start'});}
+});}
 </script>
 </body>
 </html>
