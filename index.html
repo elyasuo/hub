@@ -98,17 +98,21 @@ a{color:inherit;text-decoration:none}
 .stamp .st b{font-size:13.5px;font-weight:600;display:block;letter-spacing:.2px}
 .stamp .st small{display:block;font-size:10px;color:#6E7B8E;margin-top:1px}
 
-.blk{display:flex;align-items:center;gap:11px;width:100%;background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:11px 13px;margin-bottom:8px;font:inherit;color:inherit;text-align:start;cursor:pointer}
-.blk .bx{width:18px;height:18px;border-radius:6px;border:1.6px solid #3A465A;flex:0 0 auto;display:grid;place-items:center}
-.blk .bx svg{width:11px;height:11px;color:#0B0F17;opacity:0}
-.blk .tx{flex:1;min-width:0;font-size:12.5px;line-height:1.6}
-.blk .tm{flex:0 0 auto;font-size:11px;color:var(--mut);letter-spacing:.2px}
-.blk.on{border-color:#2B3A5C;background:#16203A}
-.blk.on .bx{background:linear-gradient(140deg,#6D8BFF,#9B7BFF);border-color:transparent}
-.blk.on .bx svg{opacity:1}
-.blk.on .tx{color:#93A1B5}
-.brk{display:flex;align-items:center;gap:9px;margin:0 3px 9px;font-size:10.5px;color:#5E6A7C}
-.brk:before{content:"";width:3px;height:3px;border-radius:50%;background:#3A465A;flex:0 0 auto}
+.vid{display:flex;align-items:flex-start;gap:11px;width:100%;background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:7px;font:inherit;color:inherit;text-align:start;cursor:pointer}
+.vid .bx{width:18px;height:18px;border-radius:6px;border:1.6px solid #3A465A;flex:0 0 auto;display:grid;place-items:center;margin-top:1px}
+.vid .bx svg{width:11px;height:11px;color:#0B0F17;opacity:0}
+.vid .tx{flex:1;min-width:0}
+.vid .tx b{display:block;font-size:10.5px;font-weight:600;color:var(--mut);margin-bottom:2px}
+.vid .tx span{display:block;font-size:12.5px;line-height:1.6;color:#DCE4EF;text-align:right}
+.vid.on{border-color:#2B3A5C;background:#16203A}
+.vid.on .bx{background:linear-gradient(140deg,#6D8BFF,#9B7BFF);border-color:transparent}
+.vid.on .bx svg{opacity:1}
+.vid.on .tx span{color:#93A1B5}
+.dgrp{margin-top:16px}
+.dgrp:first-child{margin-top:8px}
+.dhead{display:flex;align-items:center;justify-content:space-between;margin:0 2px 7px}
+.dhead b{font-size:12.5px;font-weight:700;letter-spacing:.4px}
+.dhead .now{font-size:10px;font-weight:600;color:#9DB2FF;background:rgba(109,139,255,.16);padding:3px 9px;border-radius:99px}
 </style>
 </head>
 <body>
@@ -208,22 +212,39 @@ a{color:inherit;text-decoration:none}
 <div class="kv" style="border-top:0"><span>إنت في</span><b>يوم <bdi id="dayNo">1</bdi></b></div>
 <div class="kv"><span>الفيديوهات اللي خلصتها</span><b><bdi id="vidDone">0</bdi> من <bdi>126</bdi></b></div>
 <div class="prog" style="margin-top:2px"><i id="vidBar" style="width:0%"></i></div>
-<ul style="margin-top:10px">
-<li><b>بيزيد لوحده:</b> كل ما تعلّم على محاضرة أو لاب، بيتحسب فيديو، والمحاضرة بتنقلك ليوم جديد.</li>
-<li><b>المرحلة الأولى:</b> CCNA خالص. مفيش Linux ولا TryHackMe لحد ما تخلصه.</li>
+<p class="meta" id="nextUp" style="margin:10px 0 0"></p>
+<button class="copy" id="jump" type="button">روح على اليوم الجاي</button>
+</div>
+<div class="card">
+<h4>الكورس يوم بيوم</h4>
+<p class="meta">علّم على كل فيديو تخلصه، والتطبيق بيفضل فاكره</p>
+<div id="dayList"></div>
+</div>
+<div class="card">
+<h4>الخطة اليومية</h4>
+<p class="meta">السبت – الخميس · 6 ساعات وربع مع البريك</p>
+<ul>
+<li><b dir="ltr">18:00–19:30</b> محاضرة جديدة + ملاحظات</li>
+<li><b dir="ltr">19:30–19:45</b> بريك 15 دقيقة</li>
+<li><b dir="ltr">19:45–21:00</b> لاب على Packet Tracer</li>
+<li><b dir="ltr">21:00–21:30</b> الإنجليزي معايا</li>
+<li><b dir="ltr">21:30–22:00</b> بريك</li>
+<li><b dir="ltr">22:00–23:30</b> تمارين subnetting وأسئلة</li>
+<li><b dir="ltr">23:30–00:00</b> بريك</li>
+<li><b dir="ltr">00:00–01:30</b> مراجعة اليوم + كويز سريع على اللي فات</li>
 </ul>
 </div>
 <div class="card">
-<h4>النهاردة</h4>
-<p class="meta"><bdi id="dayName"></bdi> · <bdi id="dayCount"></bdi></p>
-<div id="dayBlocks"></div>
+<h4>الجمعة</h4>
+<p class="meta">يوم المشروع والمراجعة</p>
+<ul>
+<li><b dir="ltr">10:00–12:00</b> لاب كبير — تجمّع فيه اللي اتعلمته في الأسبوع</li>
+<li><b dir="ltr">13:00–15:00</b> مراجعة الأسبوع + كويز شامل</li>
+<li><b dir="ltr">18:00–18:30</b> الإنجليزي معايا</li>
+<li><b>الباقي:</b> راحة، الجمعة دي يومك.</li>
+</ul>
 </div>
-<div class="card">
-<h4 id="otherTitle">الجمعة</h4>
-<p class="meta" id="otherMeta">يوم المشروع والمراجعة</p>
-<ul id="otherList"></ul>
-</div>
-<p class="note">علّم على اللي خلصته، والتطبيق بيفضل فاكره. كل يوم جديد بيبدأ من الأول، والعلّم بيتخزن على جهازك بس.</p>
+<p class="note">المرحلة الأولى: CCNA خالص، مفيش Linux ولا TryHackMe لحد ما تخلصه. كل حاجة بتتخزن على جهازك بس.</p>
 </section>
 <section class="view" id="links">
   <p class="grp">كورس CCNA</p>
@@ -262,7 +283,7 @@ a{color:inherit;text-decoration:none}
     </div>
     <div class="stamp">
       <div class="si" style="background:#2A2340;color:#B49BFF"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3Z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/></svg></div>
-      <div class="st"><span>آخر تحديث للتطبيق</span><b><bdi data-stamp="app"></bdi></b><small>نسخة التطبيق <bdi>1.2</bdi> · جدول مذاكرة CCNA</small></div>
+      <div class="st"><span>آخر تحديث للتطبيق</span><b><bdi data-stamp="app"></bdi></b><small>نسخة التطبيق <bdi>1.3</bdi> · جدول المذاكرة بالفيديوهات</small></div>
     </div>
   </div>
   <div class="card">
@@ -284,7 +305,7 @@ a{color:inherit;text-decoration:none}
   <button class="tab" data-tab="me" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c0-3.5 3.1-5.5 7-5.5s7 2 7 5.5"/></svg>حسابي</button>
 </nav>
 <script>
-var DATA_STAMP='22 ديسمبر 2026 · 19:32:46',APP_STAMP='22 ديسمبر 2026 · 19:32:46';
+var DATA_STAMP='22 ديسمبر 2026 · 19:36:16',APP_STAMP='22 ديسمبر 2026 · 19:36:16';
 var VIEWS=['home','projects','links','me','p-khamsat','p-ccna','p-english','p-elyasuo','p-study','p-schedule'];
 var TABOF={'p-khamsat':'projects','p-ccna':'projects','p-english':'projects','p-elyasuo':'projects','p-study':'projects','p-schedule':'projects'};
 var cur='home',from='projects';
@@ -341,76 +362,57 @@ if(ib){ib.addEventListener('click',function(){if(deferred){deferred.prompt();def
 var _d=document.querySelectorAll('[data-stamp="data"]');for(var _i=0;_i<_d.length;_i++){_d[_i].textContent=DATA_STAMP;}
 var _a=document.querySelectorAll('[data-stamp="app"]');for(var _j=0;_j<_a.length;_j++){_a[_j].textContent=APP_STAMP;}
 
-var DAYS=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
-var MONTHS=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
-var TICK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
-var PLAN={
-wd:[{t:'18:00–19:30',x:'محاضرة جديدة + ملاحظات'},
-{t:'19:30–19:45',x:'بريك 15 دقيقة',b:1},
-{t:'19:45–21:00',x:'لاب على Packet Tracer'},
-{t:'21:00–21:30',x:'الإنجليزي معايا'},
-{t:'21:30–22:00',x:'بريك',b:1},
-{t:'22:00–23:30',x:'تمارين subnetting وأسئلة'},
-{t:'23:30–00:00',x:'بريك',b:1},
-{t:'00:00–01:30',x:'مراجعة اليوم + كويز سريع على اللي فات'}],
-fri:[{t:'10:00–12:00',x:'لاب كبير — تجمّع فيه اللي اتعلمته في الأسبوع'},
-{t:'13:00–15:00',x:'مراجعة الأسبوع + كويز شامل'},
-{t:'18:00–18:30',x:'الإنجليزي معايا'}]};
-function sday(){var d=new Date();if(d.getHours()<3){d.setDate(d.getDate()-1);}return d;}
-var SD=sday(),ISFRI=SD.getDay()===5;
-var SKEY='hub-sched-'+SD.getFullYear()+'-'+('0'+(SD.getMonth()+1)).slice(-2)+'-'+('0'+SD.getDate()).slice(-2);
-function sget(){try{return JSON.parse(localStorage.getItem(SKEY)||'{}');}catch(e){return {};}}
-function sset(o){try{localStorage.setItem(SKEY,JSON.stringify(o));}catch(e){}}
-function drawDay(){
-  var plan=ISFRI?PLAN.fri:PLAN.wd,st=sget(),h='',n=0,c=0,i,b,on;
-  for(i=0;i<plan.length;i++){
-    b=plan[i];
-    if(b.b){h+='<div class="brk"><span>'+b.x+'</span></div>';continue;}
-    n++;on=!!st['b'+i];if(on){c++;}
-    h+='<button class="blk'+(on?' on':'')+'" data-blk="b'+i+'" type="button"><span class="bx">'+TICK+'</span><span class="tx">'+b.x+'</span><span class="tm" dir="ltr">'+b.t+'</span></button>';
-  }
-  document.getElementById('dayBlocks').innerHTML=h;
-  document.getElementById('dayName').textContent=DAYS[SD.getDay()]+' '+SD.getDate()+' '+MONTHS[SD.getMonth()];
-  document.getElementById('dayCount').textContent=(n&&c===n)?'خلصت النهاردة كله':(c+' من '+n+' خلصوا');
+var COURSE=[{"i":1,"d":1,"k":"lecture","t":"Network Devices"},{"i":2,"d":1,"k":"extra","t":"Anki Flashcards"},{"i":3,"d":1,"k":"lab","t":"Packet Tracer Introduction"},{"i":4,"d":2,"k":"lecture","t":"Interfaces and Cables"},{"i":5,"d":2,"k":"lab","t":"Connecting Devices"},{"i":6,"d":3,"k":"lecture","t":"How the TCP/IP Model Actually Works"},{"i":7,"d":3,"k":"lab","t":"OSI Model"},{"i":8,"d":4,"k":"lecture","t":"Intro to the CLI"},{"i":9,"d":4,"k":"lab","t":"Basic Device Security"},{"i":10,"d":5,"k":"lecture","t":"Ethernet LAN Switching (Part 1)"},{"i":11,"d":6,"k":"lecture","t":"Ethernet LAN Switching (Part 2)"},{"i":12,"d":6,"k":"lab","t":"Analyzing Ethernet Switching"},{"i":13,"d":7,"k":"lecture","t":"IPv4 Addressing (Part 1)"},{"i":14,"d":8,"k":"lecture","t":"IPv4 Addressing (Part 2)"},{"i":15,"d":8,"k":"lab","t":"Configuring IP Addresses"},{"i":16,"d":9,"k":"lecture","t":"Switch Interfaces"},{"i":17,"d":9,"k":"lab","t":"Configuring Interfaces"},{"i":18,"d":10,"k":"lecture","t":"IPv4 Header"},{"i":19,"d":11,"k":"lecture","t":"Routing Fundamentals","p":"1"},{"i":20,"d":11,"k":"lecture","t":"Static Routing","p":"2"},{"i":21,"d":11,"k":"lab","t":"Configuring Static Routes","n":"1"},{"i":22,"d":11,"k":"lab","t":"Troubleshooting Static Routes","n":"2"},{"i":23,"d":12,"k":"lecture","t":"The Life of a Packet"},{"i":24,"d":12,"k":"lab","t":"Life of a Packet"},{"i":25,"d":13,"k":"lecture","t":"Subnetting (Part 1)"},{"i":26,"d":14,"k":"lecture","t":"Subnetting (Part 2)"},{"i":27,"d":15,"k":"lecture","t":"Subnetting (Part 3 - VLSM)"},{"i":28,"d":15,"k":"lab","t":"Subnetting (VLSM)"},{"i":29,"d":16,"k":"lecture","t":"VLANs (Part 1)"},{"i":30,"d":16,"k":"lab","t":"VLANs (Part 1)"},{"i":31,"d":17,"k":"lecture","t":"VLANs (Part 2)"},{"i":32,"d":17,"k":"lab","t":"VLANs (Part 2)"},{"i":33,"d":18,"k":"lecture","t":"VLANs (Part 3)"},{"i":34,"d":18,"k":"lab","t":"VLANs (Part 3)"},{"i":35,"d":19,"k":"lecture","t":"DTP/VTP"},{"i":36,"d":19,"k":"lab","t":"DTP/VTP"},{"i":37,"d":20,"k":"lecture","t":"Spanning Tree Protocol (Part 1)"},{"i":38,"d":20,"k":"lab","t":"Analyzing STP"},{"i":39,"d":21,"k":"lecture","t":"Spanning Tree Protocol (Part 2)"},{"i":40,"d":21,"k":"lecture","t":"PortFast (STP Toolkit)","p":"1"},{"i":41,"d":21,"k":"lecture","t":"BPDU Guard & BPDU Filter (STP Toolkit)","p":"2"},{"i":42,"d":21,"k":"lecture","t":"Root Guard (STP Toolkit)","p":"3"},{"i":43,"d":21,"k":"lecture","t":"Loop Guard (STP Toolkit)","p":"4"},{"i":44,"d":21,"k":"lab","t":"Configuring STP (PVST+)"},{"i":45,"d":22,"k":"lecture","t":"Rapid Spanning Tree Protocol"},{"i":46,"d":22,"k":"lab","t":"Rapid STP"},{"i":47,"d":23,"k":"lecture","t":"EtherChannel"},{"i":48,"d":23,"k":"lab","t":"Configuring EtherChannel"},{"i":49,"d":24,"k":"lecture","t":"Dynamic Routing"},{"i":50,"d":24,"k":"lab","t":"Floating Static Routes"},{"i":51,"d":25,"k":"lecture","t":"RIP & EIGRP"},{"i":52,"d":25,"k":"lab","t":"Configuring EIGRP"},{"i":53,"d":26,"k":"lecture","t":"OSPF Part 1"},{"i":54,"d":26,"k":"lab","t":"Configuring OSPF (1)"},{"i":55,"d":27,"k":"lecture","t":"OSPF Part 2"},{"i":56,"d":27,"k":"lab","t":"Configuring OSPF (2)"},{"i":57,"d":28,"k":"lecture","t":"OSPF Part 3"},{"i":58,"d":28,"k":"lab","t":"Configuring OSPF (3)"},{"i":59,"d":29,"k":"lecture","t":"First Hop Redundancy Protocols"},{"i":60,"d":29,"k":"lab","t":"Configuring HSRP"},{"i":61,"d":30,"k":"lecture","t":"TCP & UDP"},{"i":62,"d":30,"k":"lab","t":"Wireshark Demo (TCP/UDP)"},{"i":63,"d":31,"k":"lecture","t":"IPv6 Part 1"},{"i":64,"d":31,"k":"lab","t":"Configuring IPv6 (Part 1)"},{"i":65,"d":32,"k":"lecture","t":"IPv6 Part 2"},{"i":66,"d":32,"k":"lab","t":"Configuring IPv6 (Part 2)"},{"i":67,"d":33,"k":"lecture","t":"IPv6 Part 3"},{"i":68,"d":33,"k":"lab","t":"Configuring IPv6 (Part 3)"},{"i":69,"d":34,"k":"lecture","t":"Standard ACLs"},{"i":70,"d":34,"k":"lab","t":"Standard ACLs"},{"i":71,"d":35,"k":"lecture","t":"Extended ACLs"},{"i":72,"d":35,"k":"lab","t":"Extended ACLs"},{"i":73,"d":36,"k":"lecture","t":"CDP & LLDP"},{"i":74,"d":36,"k":"lab","t":"CDP & LLDP"},{"i":75,"d":37,"k":"lecture","t":"NTP"},{"i":76,"d":37,"k":"lab","t":"NTP"},{"i":77,"d":38,"k":"lecture","t":"DNS"},{"i":78,"d":38,"k":"lab","t":"DNS"},{"i":79,"d":39,"k":"lecture","t":"DHCP"},{"i":80,"d":39,"k":"lab","t":"DHCP"},{"i":81,"d":40,"k":"lecture","t":"SNMP"},{"i":82,"d":40,"k":"lab","t":"SNMP"},{"i":83,"d":41,"k":"lecture","t":"Syslog"},{"i":84,"d":41,"k":"lab","t":"Syslog"},{"i":85,"d":42,"k":"lecture","t":"SSH"},{"i":86,"d":42,"k":"lab","t":"SSH"},{"i":87,"d":43,"k":"lecture","t":"FTP & TFTP"},{"i":88,"d":43,"k":"lab","t":"FTP & TFTP"},{"i":89,"d":44,"k":"lecture","t":"NAT (Part 1)"},{"i":90,"d":44,"k":"lab","t":"Static NAT"},{"i":91,"d":45,"k":"lecture","t":"NAT (part 2)"},{"i":92,"d":45,"k":"lab","t":"Dynamic NAT"},{"i":93,"d":46,"k":"lecture","t":"QoS (Part 1)"},{"i":94,"d":46,"k":"lab","t":"Voice VLANs"},{"i":95,"d":47,"k":"lecture","t":"QoS (Part 2)"},{"i":96,"d":47,"k":"lab","t":"QoS"},{"i":97,"d":48,"k":"lecture","t":"Security Fundamentals"},{"i":98,"d":48,"k":"lab","t":"Kali Linux Demo"},{"i":99,"d":49,"k":"lecture","t":"Port Security"},{"i":100,"d":49,"k":"lab","t":"Port Security"},{"i":101,"d":50,"k":"lecture","t":"DHCP Snooping"},{"i":102,"d":50,"k":"lab","t":"DHCP Snooping"},{"i":103,"d":51,"k":"lecture","t":"Dynamic ARP Inspection"},{"i":104,"d":51,"k":"lab","t":"Dynamic ARP Inspection"},{"i":105,"d":52,"k":"lecture","t":"LAN Architectures"},{"i":106,"d":52,"k":"lab","t":"STP & FHRP Synchronization"},{"i":107,"d":53,"k":"lecture","t":"WAN Architectures"},{"i":108,"d":53,"k":"lab","t":"GRE Tunnels"},{"i":109,"d":54,"k":"lecture","t":"Virtualization & Cloud","p":"1"},{"i":110,"d":54,"k":"lecture","t":"Containers","p":"2"},{"i":111,"d":54,"k":"lecture","t":"VRF","p":"3"},{"i":112,"d":54,"k":"lab","t":"Oracle VirtualBox"},{"i":113,"d":55,"k":"lecture","t":"Wireless Fundamentals"},{"i":114,"d":56,"k":"lecture","t":"Wireless Architectures"},{"i":115,"d":57,"k":"lecture","t":"Wireless Security"},{"i":116,"d":58,"k":"lecture","t":"Wireless Configuration"},{"i":117,"d":58,"k":"lab","t":"Wireless LANs"},{"i":118,"d":59,"k":"lecture","t":"Intro to Network Automation","p":"1"},{"i":119,"d":59,"k":"lecture","t":"AI & Machine Learning","p":"2"},{"i":120,"d":60,"k":"lecture","t":"JSON, XML, & YAML"},{"i":121,"d":61,"k":"lecture","t":"REST APIs"},{"i":122,"d":61,"k":"lecture","t":"REST API Authentication","p":"2"},{"i":123,"d":62,"k":"lecture","t":"Software-Defined Networking"},{"i":124,"d":63,"k":"lecture","t":"Ansible, Puppet, & Chef","p":"1"},{"i":125,"d":63,"k":"lecture","t":"Terraform","p":"2"},{"i":126,"d":null,"k":"mega","t":"Complete Network Configuration // CCNA Mega Lab! / OSPF, VLANs, STP, DHCP, Security, Wireless + more"}];
+var DKEY='hub-ccna-done',TICK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+function esc(x){return String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function dget(){try{return JSON.parse(localStorage.getItem(DKEY)||'{}');}catch(e){return {};}}
+function dset(o){try{localStorage.setItem(DKEY,JSON.stringify(o));}catch(e){}}
+function lbl(it){
+  var k=({lecture:'محاضرة',lab:'لاب',extra:'إضافي',mega:'ميجا لاب'})[it.k]||'فيديو';
+  if(it.p){k+=' · جزء '+it.p;}
+  if(it.n){k+=' '+it.n;}
+  return k;
 }
-function tally(){
-  var lec=0,lab=0,i,k,d,st;
-  try{
-    for(i=0;i<localStorage.length;i++){
-      k=localStorage.key(i);
-      if(!k||k.indexOf('hub-sched-')!==0){continue;}
-      d=new Date(k.slice(10)+'T12:00:00');
-      if(isNaN(d.getTime())||d.getDay()===5){continue;}
-      try{st=JSON.parse(localStorage.getItem(k)||'{}');}catch(e){continue;}
-      if(st.b0){lec++;}
-      if(st.b2){lab++;}
-    }
-  }catch(e){}
-  return {lec:lec,lab:lab};
-}
+function nextItem(){var d=dget(),i;for(i=0;i<COURSE.length;i++){if(!d[COURSE[i].i]){return COURSE[i];}}return null;}
 function drawProg(){
-  var t=tally(),n=t.lec+t.lab;
-  if(n>126){n=126;}
-  var el=document.getElementById('vidDone'),bar=document.getElementById('vidBar'),dn=document.getElementById('dayNo');
-  if(el){el.textContent=n;}
-  if(bar){bar.style.width=(n/126*100).toFixed(1)+'%';}
-  if(dn){dn.textContent=t.lec+1;}
+  var d=dget(),n=0,i,el,bar,dn,nu,nx=nextItem();
+  for(i=0;i<COURSE.length;i++){if(d[COURSE[i].i]){n++;}}
+  el=document.getElementById('vidDone');if(el){el.textContent=n;}
+  bar=document.getElementById('vidBar');if(bar){bar.style.width=(n/COURSE.length*100).toFixed(1)+'%';}
+  dn=document.getElementById('dayNo');
+  if(dn){dn.textContent=nx?(nx.d||'المراجعة'):'خلصت';}
+  nu=document.getElementById('nextUp');
+  if(nu){
+    if(nx){nu.innerHTML='الجاي: '+(nx.d?'<bdi>Day '+nx.d+'</bdi> — ':'')+lbl(nx)+' <bdi dir="ltr">'+esc(nx.t)+'</bdi>';}
+    else{nu.textContent='خلصت الـ126 فيديو كلهم.';}
+  }
 }
-function drawOther(){
-  var plan=ISFRI?PLAN.wd:PLAN.fri,li='',i,b;
-  for(i=0;i<plan.length;i++){b=plan[i];li+='<li'+(b.b?' style="color:#6E7B8E"':'')+'><b dir="ltr">'+b.t+'</b> '+b.x+'</li>';}
-  document.getElementById('otherTitle').textContent=ISFRI?'السبت – الخميس':'الجمعة';
-  document.getElementById('otherMeta').textContent=ISFRI?'6 ساعات وربع مع البريك':'يوم المشروع والمراجعة';
-  document.getElementById('otherList').innerHTML=li;
+function drawDays(){
+  var d=dget(),h='',last=null,i,it,on,nx=nextItem();
+  for(i=0;i<COURSE.length;i++){
+    it=COURSE[i];
+    if(it.d!==last){
+      if(last!==null){h+='</div>';}
+      h+='<div class="dgrp" id="d'+(it.d||'end')+'"><div class="dhead"><b>'+(it.d?('Day '+it.d):'المراجعة')+'</b>'+(nx&&it.d===nx.d?'<span class="now">الجاي</span>':'')+'</div>';
+      last=it.d;
+    }
+    on=!!d[it.i];
+    h+='<button class="vid'+(on?' on':'')+'" data-v="'+it.i+'" type="button"><span class="bx">'+TICK+'</span><span class="tx"><b>'+lbl(it)+'</b><span dir="ltr">'+esc(it.t)+'</span></span></button>';
+  }
+  if(last!==null){h+='</div>';}
+  document.getElementById('dayList').innerHTML=h;
+  drawProg();
 }
-drawDay();drawOther();drawProg();
+drawDays();
 document.addEventListener('click',function(e){
-  var t=e.target.closest('[data-blk]');
+  var t=e.target.closest('[data-v]');
   if(!t){return;}
-  var st=sget(),id=t.getAttribute('data-blk');
-  if(st[id]){delete st[id];}else{st[id]=1;}
-  sset(st);drawDay();drawProg();
+  var d=dget(),id=t.getAttribute('data-v');
+  if(d[id]){delete d[id];}else{d[id]=1;}
+  dset(d);drawDays();
 });
+var jb=document.getElementById('jump');
+if(jb){jb.addEventListener('click',function(){var nx=nextItem();var el=document.getElementById('d'+(nx?(nx.d||'end'):'end'));if(el){el.scrollIntoView({behavior:'smooth',block:'start'});}});}
 </script>
 </body>
 </html>
